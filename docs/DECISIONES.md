@@ -12,6 +12,11 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-06 | Desarrollo en local; nube solo al mostrar o vender | El plan gratuito de Supabase permite 2 proyectos activos | Propuesta |
 | D-07 | La cocina recibe por Realtime y puede recargar el estado completo | Si se pierde un evento, la pantalla se corrige sola | Propuesta |
 | D-08 | Sin facturación electrónica en la versión 1 | El sistema entrega el detalle y el restaurante factura con su herramienta actual | Propuesta |
+| D-09 | La IA queda apagada; se activa por escrito y con evaluación de impacto | Lo exige la norma ecuatoriana de IA de 2026 | Propuesta |
+| D-10 | El modelo propone y el servidor ejecuta | Un mensaje malicioso no puede cambiar permisos ni datos | Propuesta |
+| D-11 | Respaldo cifrado de 30 días fuera de Supabase | Las copias de Supabase no incluyen los archivos | Propuesta |
+| D-12 | La gran escala se calcula antes de aceptar datos reales | Puede obligar a tener delegado y auditoría | Propuesta |
+| D-13 | El negocio es responsable y la empresa de Anthony, encargada | Cada parte sabe qué debe cumplir | Propuesta |
 
 ## Preguntas para el primer cliente
 
