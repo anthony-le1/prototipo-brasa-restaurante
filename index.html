@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa — Sistema de salón, carta y cocina para restaurantes</title>
+<meta name="claude:search" content="Prototipo de sitio y panel para un restaurante: carta, reserva de mesa, comandas y agente de WhatsApp de demostración. Abre con un video corto de sartén y llamarada, y la portada muestra la salsa cayendo sobre el plato.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500;700;800&display=swap">
+<script>document.documentElement.className='js';</script>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="bri" id="bri" hidden><video id="briV" muted playsinline preload="auto" aria-hidden="true"></video><p><span><i>Primero,&nbsp;</i></span><span><i><b>el fuego.</b></i></span></p><button type="button" id="briX">Saltar</button></div>
+<script src="js/entrada.js"></script><div class="bgfx" aria-hidden="true">
+  <div class="sky day"></div>
+  <div class="sky dusk" id="skyDusk"></div>
+  <div class="far" id="bgFar"><svg viewBox="0 0 1600 420" fill="none" stroke="#3A2A28" stroke-width="1" opacity=".9">
+    <path d="M100 420V200a90 90 0 01180 0v220M420 420V170a90 90 0 01180 0v250"/>
+    <path d="M740 420V200a90 90 0 01180 0v220M1060 420V170a90 90 0 01180 0v250M1380 420V210a80 80 0 01160 0v210"/>
+  </svg></div>
+  <div class="near" id="bgNear"><svg viewBox="0 0 1600 200" fill="none" stroke="#7A6155" stroke-width="1.1" opacity=".45">
+    <path d="M0 200h1600"/>
+    <g opacity=".8"><path d="M180 200v-70M181 130a26 26 0 100-4M620 200v-90M621 110a26 26 0 100-4M1100 200v-60M1101 140a26 26 0 100-4M1460 200v-84M1461 116a26 26 0 100-4"/></g>
+  </svg></div>
+  <div class="grain"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21c3.9 0 6-2.5 6-5.6 0-3.6-3-5.4-3.6-8.9-1.6 1.2-2.1 3-1.7 4.7-1.3-.8-2-2.3-2-4.2C8.4 8.6 6 11 6 15.4 6 18.5 8.1 21 12 21z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#">Brasa</a>
+    <nav class="navl" id="navl" aria-label="Secciones">
+      <a href="#carta">La carta</a>
+      <a href="#reserva">Reservar</a>
+      <a href="#recorrido">El recorrido</a>
+    </nav>
+    <div class="vswitch" role="tablist" aria-label="Cambiar de vista">
+      <button role="tab" id="t-site" aria-selected="true" aria-controls="v-site">Sitio</button>
+      <button role="tab" id="t-app" aria-selected="false" aria-controls="v-app">Panel</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════ SITIO ══════════════════════ -->
+<main id="v-site" class="view active" role="tabpanel" aria-labelledby="t-site">
+
+  <section class="hero cov cov-a cov-top go" style="--tint:20,11,8">
+    <div class="hero-media">
+      <img class="hero-img" src="img/hero.webp" alt="Chef emplatando con cuchara">
+    </div>
+    <div class="hero-overlay" aria-hidden="true" style="background:linear-gradient(95deg,rgba(20,11,8,.66) 0%,rgba(20,11,8,.34) 34%,rgba(20,11,8,0) 52%),linear-gradient(180deg,rgba(20,11,8,.66) 0%,rgba(20,11,8,.12) 34%,rgba(20,11,8,0) 52%),linear-gradient(0deg,rgba(20,11,8,.55) 0%,rgba(20,11,8,0) 20%)"></div>
+    <div class="wrap cv">
+      <div class="cv-copy"><h1 class="cv-h"><span class="ln"><i style="--i:0">La mesa</i></span><span class="ln"><i style="--i:1">está <b>lista.</b></i></span></h1><p class="cv-p">Reserva, cocina y cuenta en un mismo servicio.</p></div>
+      <aside class="cv-card" aria-label="Mesa en el salón"><p class="cv-k">Esta noche</p><h2 class="cv-t">Mesa en el salón</h2><div class="cv-rows"><button type="button" class="cv-row" data-opts="20:00|20:30|21:00|21:30" aria-label="Cambiar hora"><span>Hora</span><span class="v" aria-live="polite">20:00</span></button><button type="button" class="cv-row" data-opts="2|4|6|8" aria-label="Cambiar personas"><span>Personas</span><span class="v" aria-live="polite">2</span></button><button type="button" class="cv-row" data-opts="Salón|Terraza|Barra" aria-label="Cambiar zona"><span>Zona</span><span class="v" aria-live="polite">Salón</span></button></div><div class="cv-pr"><b>$38</b><span>menú, por persona</span></div><a class="cv-btn" href="#reserva">Reservar mesa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></aside>
+    </div>
+  </section>
+
+
+
+
+
+  <hr class="rule">
+
+  <section class="band" id="carta">
+    <div class="wrap">
+      <div class="g12" style="margin-bottom:56px">
+        <div class="c6"><p class="eyebrow rv">La carta</p><h2 class="rv" style="margin-top:20px">Fuego, producto y una lista corta</h2></div>
+        <div class="c5 off1 rv" style="align-self:end"><p class="small soft">Seis platos fijos y tres de temporada. Cada uno con su receta costeada: si el precio del producto sube, el sistema avisa antes de que el margen se caiga.</p></div>
+      </div>
+      <div class="dishes">
+        <article class="dish rv">
+          <div class="art"><img src="img/c1.webp" alt="Salón montado para el servicio de cena" loading="lazy"></div>
+          <div class="tx">
+            <span class="cat">Principal</span>
+            <h4>Lomo a la brasa, humo de laurel</h4>
+            <p>Res madurada veintiún días, puré de papa chaucha y jugo reducido.</p>
+            <span class="pr">$24,00</span>
+          </div>
+        </article>
+        <article class="dish rv">
+          <div class="art"><img src="img/c2.webp" alt="Salón montado para el servicio de cena" loading="lazy"></div>
+          <div class="tx">
+            <span class="cat">Entrada</span>
+            <h4>Ceviche de corvina, leche de tigre de ají</h4>
+            <p>Pesca del día, camote confitado y maíz tostado.</p>
+            <span class="pr">$16,00</span>
+          </div>
+        </article>
+        <article class="dish rv">
+          <div class="art"><img src="img/c3.webp" alt="Ambiente del salón al anochecer" loading="lazy"></div>
+          <div class="tx">
+            <span class="cat">Postre</span>
+            <h4>Chocolate de Vinces, sal de río</h4>
+            <p>Setenta por ciento de cacao nacional, crema agria y cacao nibs.</p>
+            <span class="pr">$11,00</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+
+  <!-- ══ El recorrido: de la mesa vacía a la cuenta, con el scroll ══ -->
+  <section class="acts" id="recorrido" aria-label="Recorrido del servicio">
+    <div class="acts-sticky">
+      <div class="actprog"><i id="actProg"></i></div>
+      <div class="scene" id="scene" role="img" aria-label="Mesa que se sirve plato por plato al avanzar la página">
+        <svg viewBox="0 0 1200 800" fill="none">
+          <g id="scTable"></g>
+          <g id="scCovers"></g>
+          <g id="scSteam"></g>
+        </svg>
+      </div>
+      <div class="hud">
+        <div class="wrap">
+          <div class="day"><small>Cuenta de la mesa</small><span id="scBill">$0,00</span></div>
+          <div class="fases" id="scFases"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acts-track">
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Primer acto</span><h3>La reserva</h3>
+      <p>Cuatro personas, mesa cinco, nueve y media.</p>
+      <div class="mt"><span class="tag ring">19:30</span><span class="tag">4 comensales</span></div>
+    </div></div></article>
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Segundo acto</span><h3>Se sientan</h3>
+      <p>El anfitrión marca la mesa como ocupada desde el plano y arranca el cronómetro del servicio.</p>
+      <div class="mt"><span class="tag on">Mesa 5 ocupada</span><span class="tag">Turno 1 de 2</span></div>
+    </div></div></article>
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Tercer acto</span><h3>La comanda</h3>
+      <p>Cada plato sale hacia la partida que lo prepara: frío, parrilla, caliente y pastelería.</p>
+      <div class="mt"><span class="tag on">9 platos</span><span class="tag hot">objetivo 15 min</span></div>
+    </div></div></article>
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Cuarto acto</span><h3>El fuego</h3>
+      <p>Los platos salen juntos o no salen.</p>
+      <div class="mt"><span class="tag on">Servido en 11 min</span><span class="tag">Sin retrasos</span></div>
+    </div></div></article>
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Quinto acto</span><h3>La cuenta</h3>
+      <p>Todo lo que se sirvió está cobrado, incluida la botella que alguien abrió a última hora.</p>
+      <div class="mt"><span class="tag on">$186,40</span><span class="tag">Mesa liberada</span></div>
+    </div></div></article>
+    </div>
+  </section>
+
+  <section class="band" id="reserva" style="background:var(--surface);border-top:1px solid var(--line)">
+    <div class="wrap g12">
+      <div class="c5 stack-l">
+        <p class="eyebrow rv">Reserva</p>
+        <h2 class="rv">Tres pasos y la mesa queda tomada</h2>
+        <p class="lead rv">El mismo motor de turnos que usa el anfitrión. Si la mesa no alcanza a liberarse, ese horario no aparece.</p>
+        <div class="row wr rv" style="gap:1.5rem">
+          <span class="tag on">Confirmación por WhatsApp</span>
+          <span class="tag ring">Aviso de cancelación</span>
+        </div>
+      </div>
+      <div class="c6 off1 rv">
+        <div class="book">
+          <div class="book-h">
+            <span class="xs soft" style="letter-spacing:.16em;text-transform:uppercase">Nueva reserva</span>
+            <span class="bs" id="bs" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+          </div>
+          <div class="book-b" id="bookBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <span class="logo">Brasa</span>
+          <p class="small soft" style="margin-top:16px;max-width:34ch">Prototipo interactivo de sistema para restaurantes. Marca, carta, comensales y cifras ficticias, creados para demostración comercial. Videos de referencia: Pexels.</p>
+        </div>
+        <div><h4>Producto</h4><ul>
+          <li><a class="quiet" href="#carta">La carta</a></li>
+          <li><a class="quiet" href="#salon">El salón</a></li>
+          <li><a class="quiet" href="#reserva">Reservas</a></li></ul></div>
+        <div><h4>Operación</h4><ul>
+          <li><a class="quiet" href="#" data-go="dash">Panel del servicio</a></li>
+          <li><a class="quiet" href="#" data-go="plano">Plano del salón</a></li>
+          <li><a class="quiet" href="#" data-go="kds">Cocina</a></li></ul></div>
+        <div><h4>Contacto</h4><ul><li>Quito, Ecuador</li><li>hola@brasa.demo</li><li>+593 00 000 0000</li></ul></div>
+      </div>
+      <div class="colofon">
+        <span>Prototipo · diciembre 2026</span>
+        <span>Paleta: brasa (variante oscura del rubro)</span>
+        <span>Playfair Display · Inter</span>
+        <span style="margin-left:auto">Sin datos reales de comensales</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- ══════════════════════ PANEL ══════════════════════ -->
+<div id="v-app" class="view" role="tabpanel" aria-labelledby="t-app">
+<div class="app">
+  <aside class="side" aria-label="Módulos">
+    <div class="grp">Servicio</div>
+    <button class="mi" data-m="dash" aria-current="page"><svg><use href="#i-grid"/></svg> Resumen</button>
+    <button class="mi" data-m="res"><svg><use href="#i-book"/></svg> Reservas <span class="c" id="cRes">0</span></button>
+    <button class="mi" data-m="plano"><svg><use href="#i-table"/></svg> Plano del salón</button>
+    <div class="grp">Cocina</div>
+    <button class="mi" data-m="kds"><svg><use href="#i-fire"/></svg> Comandas <span class="c" id="cKds">0</span></button>
+    <button class="mi" data-m="carta"><svg><use href="#i-menu"/></svg> Carta <span class="c" id="cCarta">0</span></button>
+    <div class="grp">Recursos</div>
+    <button class="mi" data-m="inv"><svg><use href="#i-box"/></svg> Insumos</button>
+    <button class="mi" data-m="cfg"><svg><use href="#i-gear"/></svg> Configuración</button>
+  </aside>
+
+  <section class="main">
+
+    <!-- Resumen -->
+    <div class="mod active" id="m-dash">
+      <div class="ph">
+        <div><h2>Servicio de hoy</h2><div class="sub">Martes 8 de diciembre · cena · 12 mesas · 42 puestos</div></div>
+        <div class="acts">
+          <button class="btn btn-2 btn-s" data-goto="plano">Ver el plano</button>
+          <button class="btn btn-1 btn-s" data-newres>Nueva reserva</button>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Reservas de la noche</div><div class="v" id="kRes">—</div><div class="d">2 sin confirmar</div></div>
+        <div class="kpi"><div class="l">Ocupación del salón</div><div class="v" id="kOcc">—</div><div class="d">meta 85%</div><div class="meter"><i id="kOccBar" style="width:0"></i></div></div>
+        <div class="kpi"><div class="l">Ticket promedio</div><div class="v">$38,40</div><div class="d">+6,2% frente a la semana pasada</div></div>
+        <div class="kpi"><div class="l">Costo de materia prima</div><div class="v">28%</div><div class="d">objetivo por debajo de 30%</div></div>
+      </div>
+
+      <div class="cols2" style="margin-top:var(--gut)">
+        <div class="box">
+          <header><h3 style="font-size:1.125rem">Mesas ahora</h3><div class="acts"><span class="tag on">En vivo</span></div></header>
+          <table><thead><tr><th>Mesa</th><th>Zona</th><th>Estado</th><th>Comensales</th><th>Tiempo</th></tr></thead>
+          <tbody id="tbMesas"></tbody></table>
+        </div>
+        <div class="box">
+          <header><h3 style="font-size:1.125rem">Requiere atención</h3></header>
+          <div class="pad">
+            <div class="dl"><dt>Cocina</dt><dd>La comanda de la mesa 7 lleva 19 minutos: pasó el objetivo.</dd></div>
+            <div class="dl"><dt>Carta</dt><dd>Corvina agotada: el ceviche se desactivó solo en la carta digital.</dd></div>
+            <div class="dl"><dt>Salón</dt><dd>Mesa 4 pidió la cuenta hace 6 minutos y nadie la cobró.</dd></div>
+            <div class="dl" style="border-bottom:0"><dt>Reserva</dt><dd>Turno de 21:30 en riesgo: la mesa 9 va retrasada.</dd></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reservas -->
+    <div class="mod" id="m-res">
+      <div class="ph">
+        <div><h2>Reservas</h2><div class="sub">Servicio de cena · clic en una reserva para abrir su detalle</div></div>
+        <div class="acts">
+          <input class="srch" id="qRes" placeholder="Buscar por nombre" aria-label="Buscar reserva">
+          <button class="btn btn-1 btn-s" data-newres>Nueva reserva</button>
+        </div>
+      </div>
+      <div class="box"><table>
+        <thead><tr><th>Hora</th><th>A nombre de</th><th>Comensales</th><th>Mesa</th><th>Estado</th><th>Nota</th></tr></thead>
+        <tbody id="tbRes"></tbody></table></div>
+    </div>
+
+    <!-- Plano -->
+    <div class="mod" id="m-plano">
+      <div class="ph">
+        <div><h2>Plano del salón</h2><div class="sub">Clic sobre una mesa para alternar libre, reservada, ocupada y cuenta pedida</div></div>
+        <div class="acts">
+          <span class="tag on" id="planoFree">—</span>
+          <button class="btn btn-2 btn-s" id="bClearPlano">Reiniciar servicio</button>
+        </div>
+      </div>
+      <div class="box"><div class="pad">
+        <div class="plano">
+          <svg viewBox="0 0 760 540" role="group" aria-label="Plano del salón con doce mesas">
+            <rect class="zona" x="24" y="24" width="430" height="300" rx="2"/>
+            <rect class="zona" x="478" y="24" width="258" height="300" rx="2"/>
+            <rect class="zona" x="24" y="348" width="712" height="168" rx="2"/>
+            <text class="zlabel" x="36" y="48">Salón</text>
+            <text class="zlabel" x="490" y="48">Barra</text>
+            <text class="zlabel" x="36" y="372">Terraza</text>
+            <path d="M478 86h258" stroke="#3A2A28" stroke-width="1"/>
+            <g id="mesas"></g>
+          </svg>
+        </div>
+        <div class="row wr" style="margin-top:28px;gap:1.75rem">
+          <span class="tag ring">Libre</span>
+          <span class="tag on">Reservada u ocupada</span>
+          <span class="tag hot">Cuenta pedida</span>
+          <span class="xs soft" style="margin-left:auto">El estado se lee por forma y por texto, no solo por color</span>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- Comandas -->
+    <div class="mod" id="m-kds">
+      <div class="ph">
+        <div><h2>Comandas en curso</h2><div class="sub">Clic en un plato para marcarlo listo; la comanda sale cuando todos están listos</div></div>
+        <div class="acts"><button class="btn btn-1 btn-s" id="bNewTkt">Simular comanda</button></div>
+      </div>
+      <div class="kds" id="kds"></div>
+      <div class="row wr" style="margin-top:24px;gap:1.75rem">
+        <span class="tag ring">En tiempo</span>
+        <span class="tag on">Cerca del objetivo</span>
+        <span class="tag hot">Pasado el objetivo</span>
+      </div>
+    </div>
+
+    <!-- Carta -->
+    <div class="mod" id="m-carta">
+      <div class="ph">
+        <div><h2>Carta y costeo</h2><div class="sub">Desactive un plato y desaparece de la carta digital y del punto de venta</div></div>
+        <div class="acts"><span class="tag on" id="cartaOn">—</span></div>
+      </div>
+      <div class="box"><div class="pad" id="cartaPanel"></div></div>
+    </div>
+
+    <!-- Insumos -->
+    <div class="mod" id="m-inv">
+      <div class="ph">
+        <div><h2>Insumos</h2><div class="sub">Descontados por receta al cerrar cada comanda</div></div>
+        <div class="acts"><button class="btn btn-1 btn-s" data-note="Pedido enviado a los dos proveedores con faltante">Generar pedido</button></div>
+      </div>
+      <div class="box"><table>
+        <thead><tr><th>Insumo</th><th>Proveedor</th><th>Stock</th><th>Nivel</th><th>Consumo semanal</th><th>Estado</th></tr></thead>
+        <tbody id="tbInv"></tbody></table></div>
+    </div>
+
+    <!-- Configuración -->
+    <div class="mod" id="m-cfg">
+      <div class="ph">
+        <div><h2>Configuración</h2><div class="sub">Tokens del sistema, integraciones y hoja de ruta 3D</div></div>
+      </div>
+      <div class="cols2">
+        <div class="box">
+          <header><h3 style="font-size:1rem">Tokens de diseño · paleta brasa</h3></header>
+          <div class="pad">
+            <div class="tok" id="tok"></div>
+            <p class="small soft" style="margin-top:20px">Comparte retícula, escala tipográfica y radios con los otros tres prototipos; cambian la paleta, la ilustración y el movimiento del rubro.</p>
+          </div>
+        </div>
+        <div class="box">
+          <header><h3 style="font-size:1rem">Integraciones y módulos</h3></header>
+          <div class="pad" id="sws" style="padding-block:4px"></div>
+        </div>
+      </div>
+      <div class="box" style="margin-top:var(--gut)">
+        <header><h3 style="font-size:1rem">Escalamiento a 3D</h3></header>
+        <div class="pad g12">
+          <div class="c4"><h4>Fase 1 · actual</h4><p class="small soft" style="margin-top:8px">Plano en SVG con doce mesas interactivas y salón axonométrico en CSS 3D.</p></div>
+          <div class="c4"><h4>Fase 2</h4><p class="small soft" style="margin-top:8px">Salón en glTF dentro de <span class="mono">data-3d-slot</span>, con las mesas como mallas seleccionables.</p></div>
+          <div class="c4"><h4>Fase 3</h4><p class="small soft" style="margin-top:8px">Recorrido para el comensal: elegir mesa viendo la vista real desde ese puesto.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwT">
+  <header><h3 id="dwT" style="font-size:1.25rem">Detalle</h3><button class="quiet" id="dwX" style="margin-left:auto;font-size:1.125rem" aria-label="Cerrar">✕</button></header>
+  <div class="body" id="dwB"></div>
+  <footer id="dwF"></footer>
+</aside>
+<div class="notes" id="notes" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="js/movimiento.js"></script>
+<script src="js/portada-opciones.js"></script>
+<script src="js/portada-animada.js"></script><script src="js/agente-whatsapp.js"></script></body>
+</html>
