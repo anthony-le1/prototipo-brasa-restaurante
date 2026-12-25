@@ -69,6 +69,96 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"comanda_items": {
+                  Row: {
+                    "anulado": boolean,"cantidad": number,"comanda_id": string,"id": string,"listo_en": string | null,"negocio_id": string,"nombre_plato": string,"nota": string,"partida_id": string,"plato_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "anulado"?: boolean,"cantidad": number,"comanda_id": string,"id"?: string,"listo_en"?: string | null,"negocio_id": string,"nombre_plato": string,"nota"?: string,"partida_id": string,"plato_id": string
+                  }
+                  Update: {
+                    "anulado"?: boolean,"cantidad"?: number,"comanda_id"?: string,"id"?: string,"listo_en"?: string | null,"negocio_id"?: string,"nombre_plato"?: string,"nota"?: string,"partida_id"?: string,"plato_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "comanda_items_comanda_id_negocio_id_fkey"
+      columns: ["comanda_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "comandas"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "comanda_items_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "comanda_items_partida_id_negocio_id_fkey"
+      columns: ["partida_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "partidas"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "comanda_items_plato_id_negocio_id_fkey"
+      columns: ["plato_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "platos"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
+                },"comanda_precios": {
+                  Row: {
+                    "item_id": string,"negocio_id": string,"precio_unitario": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "item_id": string,"negocio_id": string,"precio_unitario": number
+                  }
+                  Update: {
+                    "item_id"?: string,"negocio_id"?: string,"precio_unitario"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "comanda_precios_item_id_negocio_id_fkey"
+      columns: ["item_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "comanda_items"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "comanda_precios_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"comandas": {
+                  Row: {
+                    "enviada_en": string,"enviada_por": string,"estado": string,"id": string,"motivo_anulacion": string | null,"negocio_id": string,"numero": number,"servicio_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "enviada_en"?: string,"enviada_por": string,"estado"?: string,"id"?: string,"motivo_anulacion"?: string | null,"negocio_id": string,"numero": number,"servicio_id": string
+                  }
+                  Update: {
+                    "enviada_en"?: string,"enviada_por"?: string,"estado"?: string,"id"?: string,"motivo_anulacion"?: string | null,"negocio_id"?: string,"numero"?: number,"servicio_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "comandas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "comandas_servicio_id_negocio_id_fkey"
+      columns: ["servicio_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "servicios_mesa"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
                 },"consentimientos": {
                   Row: {
                     "aceptado_en": string,"canal": string,"finalidad": string,"id": string,"negocio_id": string,"retirado_en": string | null,"titular_id": string,"titular_tipo": string,"version_politica": string
@@ -341,6 +431,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"servicios_mesa": {
+                  Row: {
+                    "abierto_en": string,"abierto_por": string,"cerrado_en": string | null,"estado": string,"id": string,"mesa_id": string,"negocio_id": string,"reserva_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "abierto_en"?: string,"abierto_por": string,"cerrado_en"?: string | null,"estado"?: string,"id"?: string,"mesa_id": string,"negocio_id": string,"reserva_id"?: string | null
+                  }
+                  Update: {
+                    "abierto_en"?: string,"abierto_por"?: string,"cerrado_en"?: string | null,"estado"?: string,"id"?: string,"mesa_id"?: string,"negocio_id"?: string,"reserva_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "servicios_mesa_mesa_id_negocio_id_fkey"
+      columns: ["mesa_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "mesas"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "servicios_mesa_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "servicios_mesa_reserva_id_negocio_id_fkey"
+      columns: ["reserva_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "reservas"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
                 },"zonas": {
                   Row: {
                     "activo": boolean,"id": string,"negocio_id": string,"nombre": string,"orden": number
@@ -397,8 +519,14 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "anonimizar_reservas_antiguas":
+            "abrir_mesa":
+{ Args: { "p_mesa": string,"p_reserva"?: string }; Returns: string
+                           },
+"anonimizar_reservas_antiguas":
 { Args: { "p_meses"?: number }; Returns: number
+                           },
+"anular_comanda":
+{ Args: { "p_comanda": string,"p_motivo": string }; Returns: undefined
                            },
 "cambiar_disponibilidad_plato":
 { Args: { "p_disponible": boolean,"p_plato": string }; Returns: undefined
@@ -424,6 +552,9 @@ isOneToOne: false
 "dentro_de_horario":
 { Args: { "p_inicio": string,"p_negocio": string }; Returns: boolean
                            },
+"enviar_comanda":
+{ Args: { "p_items": Json,"p_servicio": string }; Returns: string
+                           },
 "guardar_plato":
 { Args: { "p_activo"?: boolean,"p_alergenos": (string)[],"p_categoria_id": string,"p_descripcion": string,"p_id": string,"p_nombre": string,"p_partida_id": string,"p_precio": number }; Returns: string
                            },
@@ -441,6 +572,12 @@ isOneToOne: false
 "invitar_usuario":
 { Args: { "p_correo": string,"p_nombre": string,"p_rol": string }; Returns: string
                            },
+"marcar_listo":
+{ Args: { "p_item": string }; Returns: string
+                           },
+"marcar_servida":
+{ Args: { "p_comanda": string }; Returns: undefined
+                           },
 "mesas_candidatas":
 { Args: { "p_negocio": string,"p_periodo": unknown,"p_personas": number }; Returns: string[]
                            },
@@ -455,6 +592,11 @@ isOneToOne: false
                            },
 "negocio_publico":
 { Args: { "p_slug": string }; Returns: string
+                           },
+"pantalla_cocina":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "cantidad": number,"comanda_estado": string,"comanda_id": string,"enviada_en": string,"item_id": string,"listo_en": string,"mesa": string,"nota": string,"numero": number,"partida": string,"plato": string
+            }[]
                            },
 "periodo_reserva":
 { Args: { "p_inicio": string,"p_negocio": string }; Returns: unknown
