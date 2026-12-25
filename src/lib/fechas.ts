@@ -35,3 +35,7 @@ export function formatoHora(iso: string, zona: string = ZONA_HORARIA): string {
     hour12: false,
   }).format(new Date(iso));
 }
+
+export function minutosDesde(iso: string): number {
+  return Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+}

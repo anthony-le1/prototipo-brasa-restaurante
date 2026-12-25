@@ -15,6 +15,8 @@ function mensajeDe(error: { code?: string }): string {
   switch (error.code) {
     case "42501":
       return "No tienes permiso para hacer esto.";
+    case "23505":
+      return "Esa mesa ya está abierta con otro grupo.";
     case "23P01":
       return "Esa mesa ya está reservada en ese horario.";
     case "P0002":
@@ -40,10 +42,17 @@ export async function cambiarEstado(_previo: EstadoForm, formData: FormData): Pr
   if (!datos.success) return { error: primerError(datos.error) };
 
   const supabase = await createClient();
-  const { error } = await supabase.rpc("cambiar_estado_reserva", {
-    p_reserva: datos.data.reserva,
-    p_estado: datos.data.estado,
-  });
+  // Sentar a quien reservó abre el servicio de la mesa (y deja la reserva sentada)
+  const { error } =
+    datos.data.estado === "sentada"
+      ? await supabase.rpc("abrir_mesa", {
+          p_mesa: z.uuid().parse(formData.get("mesa")),
+          p_reserva: datos.data.reserva,
+        })
+      : await supabase.rpc("cambiar_estado_reserva", {
+          p_reserva: datos.data.reserva,
+          p_estado: datos.data.estado,
+        });
   if (error) return { error: mensajeDe(error) };
 
   revalidatePath("/panel/reservas");

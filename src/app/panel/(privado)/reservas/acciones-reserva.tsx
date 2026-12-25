@@ -32,6 +32,7 @@ export function AccionesReserva({
           <form key={b.estado} action={accionEstado}>
             <input type="hidden" name="reserva" value={reservaId} />
             <input type="hidden" name="estado" value={b.estado} />
+            <input type="hidden" name="mesa" value={mesaId} />
             <Button
               type="submit"
               size="sm"

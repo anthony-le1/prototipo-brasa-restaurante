@@ -51,10 +51,10 @@ export default async function PaginaPlano() {
               .map((m) => {
                 const e = ESTADO[m.estado as keyof typeof ESTADO] ?? ESTADO.libre;
                 return (
-                  <div
+                  <Link
                     key={m.mesa_id}
-                    role="group"
-                    aria-label={`Mesa ${m.codigo}, ${m.puestos} puestos, ${e.texto}`}
+                    href={`/panel/mesa/${m.mesa_id}`}
+                    aria-label={`Mesa ${m.codigo}, ${m.puestos} puestos, ${e.texto}. Abrir`}
                     className={`absolute flex size-20 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center border text-center text-xs ${
                       m.forma === "redonda" ? "rounded-full" : ""
                     } ${e.clase}`}
@@ -69,7 +69,7 @@ export default async function PaginaPlano() {
                         ? formatoHora(m.proxima)
                         : `${m.puestos} p.`}
                     </span>
-                  </div>
+                  </Link>
                 );
               })}
           </div>

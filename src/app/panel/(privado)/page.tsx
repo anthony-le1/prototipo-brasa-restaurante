@@ -20,7 +20,8 @@ export default async function InicioPanel() {
       <header className="flex flex-col gap-2">
         <h1 className="font-titulos text-4xl leading-tight">Hola, {perfil.nombre}.</h1>
         <p className="text-muted-foreground">
-          El panel se construye por fases. Hoy están listos el acceso y la gestión de usuarios.
+          El panel se construye por fases. Hoy están listos el acceso, la carta, las reservas, el
+          plano, las comandas y la cocina.
         </p>
       </header>
 

@@ -53,6 +53,16 @@
 - Seed: zonas Salón y Terraza, 12 mesas, 5 reservas de ejemplo, y usuarios de demostración `anfitrion@`, `mesero@` y `cocina@brasa-demo.test` (clave `Demo12345!`).
 - Pruebas: `supabase/tests/reservas.sql`. Verificado en navegador: la reserva web sin consentimiento se rechaza conservando lo escrito, una con consentimiento crea la reserva y su auditoría, y cancelar desde el enlace libera la mesa.
 
+**S4 · Comandas y cocina**
+
+- Tablas `servicios_mesa` (una sola mesa abierta a la vez, por índice único), `comandas`, `comanda_items` y `comanda_precios`, con RLS de solo lectura; todo cambio pasa por funciones.
+- Funciones: `abrir_mesa` (también sienta una reserva confirmada), `enviar_comanda` (valida que el plato esté activo y disponible, copia nombre, partida y **precio de la carta en ese momento**), `marcar_listo` (la comanda queda lista cuando todos sus platos lo están), `marcar_servida`, `anular_comanda` (solo gerencia, con motivo, solo si cocina aún no empezó) y `pantalla_cocina`.
+- **Cocina no ve precios ni reservas ni la carta**: el precio vive en `comanda_precios`, que solo leen mesero y gerencia, y la pantalla sale de `pantalla_cocina()`.
+- Las notas de los platos (pueden ser alergias) se borran al cerrar el servicio de la mesa.
+- `plano_salon()` marca ocupada una mesa con servicio abierto.
+- Panel: `/panel/mesa/[id]` (abrir mesa, pedir, ver comandas con subtotal, marcar servida, anular) y `/panel/cocina` (tarjetas por mesa con minutos, filtro por partida, borde y texto «Retrasada» a los 15 minutos, aviso sin conexión). Desde el plano se toca una mesa para atenderla.
+- Pruebas: `supabase/tests/comandas.sql` (plato agotado rechazado, precio congelado, cocina sin precios, roles, anulación auditada, aislamiento y borrado de notas). Verificado en navegador: mesero abre M5 y envía 2 platos; cocina los ve con su nota, filtra por partida, marca listo y la comanda pasa a lista.
+
 ## En curso 🔄
 
 - Confirmar la CI en verde en GitHub después del primer push (nada está subido a GitHub todavía).
@@ -62,7 +72,8 @@
 - **S2:** la entrada con video de fuego, la salsa animada y el recorrido por actos del prototipo no se portaron; son la «firma» del diseño y se hacen al pulir la presentación. Falta la captura del sitio para el README. Las fotos siguen sin licencia confirmada. El panel no sube fotos de platos (la columna `imagen` acepta solo rutas de `/public/img`). No hay panel para categorías, partidas ni horario: se cargan por seed.
 
 - **S3:** falta la confirmación por WhatsApp o correo (S6); hoy el estado se ve en el enlace. No hay edición del plano ni de mesas desde el panel (seed). El cálculo de horas usa el huso `-05:00` fijo en el panel. Sin captura del plano ni del formulario para el README. Sin pg_cron para anonimizar (S7).
-- **D-15 a D-18** esperan tu aprobación (`docs/DECISIONES.md`).
+- **S4:** la pantalla de cocina se actualiza cada 3 s (no Realtime: D-19); la meta de «menos de 1 segundo» se mide al conectar Realtime o con un canal propio. «Probar sin conexión» queda como aviso, sin cola local. La cocina no se limita por partida de usuario. Sin captura de cocina ni mesa para el README. Falta el cobro (S5): el subtotal no incluye impuestos ni propina.
+- **D-15 a D-19** esperan tu aprobación (`docs/DECISIONES.md`).
 - **Captura de la pantalla de acceso** para el README (regla de cambio visual): falta.
 - **Intentos de código TOTP:** solo los limita Auth (30 verificaciones cada 5 minutos por IP). Un hook `mfa_verification_attempt` los bloquearía como a la contraseña.
 - **Primera activación de dos pasos:** quien sepa la contraseña de una gerencia aún sin dos pasos podría activarlos antes que ella. Se reduce al hacerlo justo después de aceptar la invitación.
@@ -73,5 +84,5 @@
 
 ## Siguiente ⏭️
 
-- **S4 · Comandas y cocina**, cuando Anthony lo pida (o siguiendo el plan nocturno).
+- **S5 · Cuenta, recetas e insumos y cierre de mesa**.
 - Antes de S2: responder las preguntas para el primer cliente de `docs/DECISIONES.md`.

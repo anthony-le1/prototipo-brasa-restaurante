@@ -102,7 +102,9 @@ El dinero, el stock y los cupos solo cambian mediante funciones. Cada una valida
 | `guardar_plato(...)` · `cambiar_disponibilidad_plato(plato, disponible)` | Solo gerencia; auditan el cambio de precio y agotar o reponer un plato (S2) |
 | `mesas_disponibles(fecha, hora, personas, zona)` | Busca la mesa más ajustada que esté libre |
 | `reservar_mesa(datos)` | Registra la reserva y encola la confirmación |
-| `enviar_comanda(servicio, items)` | Valida disponibilidad, copia precios y avisa a cada partida |
+| `abrir_mesa(mesa, reserva)` | Abre el servicio de una mesa y, si hay reserva confirmada, la sienta (S4) |
+| `enviar_comanda(servicio, items)` | Valida disponibilidad, copia precios y avisa a cada partida (S4) |
+| `marcar_servida(comanda)` · `anular_comanda(comanda, motivo)` · `pantalla_cocina()` | Servir, anular (gerencia, con motivo) y la lista de platos de cocina sin precios (S4) |
 | `marcar_listo(item)` | La comanda queda lista cuando todos sus platos lo están |
 | `cerrar_mesa(servicio, metodo)` | Cobra, libera la mesa y descuenta insumos |
 
