@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** S1 · Acceso, hecha y por revisar por Anthony (ver el plan en el [README](../README.md#plan-de-construcción))
+**Fase actual:** S2 · Sitio y carta, hecha y por revisar por Anthony (S1 ya está commiteada) (ver el plan en el [README](../README.md#plan-de-construcción))
 
 ## Hecho ✅
 
@@ -30,11 +30,23 @@
 - Pantallas: `/panel/acceso`, `/recuperar`, `/confirmar`, `/nueva-contrasena`, `/dos-pasos`, `/dos-pasos/activar`, `/panel`, `/panel/usuarios`. Componentes shadcn: button, input, label.
 - Pruebas: `supabase/tests/acceso.sql` (nuevo) y `seguridad.sql` (la gerencia de prueba ya usa `aal2`). Verificado a mano en navegador: login, activar dos pasos, invitar, aceptar invitación, rol sin permiso y recuperación con dos pasos.
 
+**S2 · Sitio y carta** (migración `20261224020000_s2_carta.sql`)
+
+- Tablas `partidas`, `categorias_carta`, `platos` (14 alérgenos en lista cerrada, imagen opcional) y `horario_atencion`, con RLS y llaves compuestas con `negocio_id`. Cocina no lee platos (no ve precios).
+- Vistas públicas `web_negocio`, `web_carta` y `web_horario`: lo único que lee el sitio. Un plato agotado, retirado o de un negocio sin el módulo `carta` **desaparece de la web al instante**.
+- Funciones `guardar_plato()` y `cambiar_disponibilidad_plato()` (solo gerencia, con auditoría; el cambio de precio guarda el valor anterior y el nuevo).
+- Sitio público en `/` (`src/app/(sitio)/`): portada con la frase y la foto del prototipo, carta agrupada por categoría con precio y alérgenos, horario, reserva por WhatsApp y pie de página. Datos desde la base con la clave anónima (`src/lib/supabase/publico.ts`).
+- Panel `/panel/carta` (gerencia): interruptor Agotado/Disponible, edición de nombre, precio y alérgenos, retirar un plato y crear uno nuevo.
+- Seed: la carta del prototipo (8 platos; el ceviche viene agotado a propósito) y el horario martes a domingo.
+- Pruebas: `supabase/tests/carta.sql` (la web solo ve lo disponible, módulo contratado, roles, aislamiento entre negocios y auditoría de precios). Verificado en navegador: agotar un plato lo quita de la web y editar un precio lo cambia.
+
 ## En curso 🔄
 
-- Confirmar la CI en verde en GitHub después del primer push (nada de S0 ni S1 está subido: el trabajo queda sin commit hasta que Anthony lo pida).
+- Confirmar la CI en verde en GitHub después del primer push (nada está subido a GitHub todavía).
 
 ## Pendiente o por decidir
+
+- **S2:** la entrada con video de fuego, la salsa animada y el recorrido por actos del prototipo no se portaron; son la «firma» del diseño y se hacen al pulir la presentación. Las reservas del sitio van por WhatsApp hasta S3. Falta la captura del sitio para el README. Las fotos siguen sin licencia confirmada. El panel no sube fotos de platos (la columna `imagen` acepta solo rutas de `/public/img`). No hay panel para categorías, partidas ni horario: se cargan por seed.
 
 - **D-15, D-16 y D-17** esperan tu aprobación (`docs/DECISIONES.md`).
 - **Captura de la pantalla de acceso** para el README (regla de cambio visual): falta.
@@ -47,5 +59,5 @@
 
 ## Siguiente ⏭️
 
-- **S2 · Sitio y carta**, cuando Anthony lo pida.
+- **S3 · Reservas y salón**, cuando Anthony lo pida.
 - Antes de S2: responder las preguntas para el primer cliente de `docs/DECISIONES.md`.

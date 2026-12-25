@@ -74,3 +74,20 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Entrada de la portada (README, Movimiento): cada línea sube desde abajo, una tras otra */
+@keyframes subir-linea {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.linea-portada {
+  display: block;
+  animation: subir-linea 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.16s);
+}

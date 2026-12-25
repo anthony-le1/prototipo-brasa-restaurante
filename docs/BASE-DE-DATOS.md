@@ -99,6 +99,7 @@ El dinero, el stock y los cupos solo cambian mediante funciones. Cada una valida
 | Función | Qué hace |
 |---|---|
 | `invitar_usuario(correo, nombre, rol)` · `cambiar_rol(perfil, rol)` · `cambiar_estado_perfil(perfil, activo)` | Solo gerencia con dos pasos; no se puede cambiar el propio rol ni desactivarse; dejan auditoría (S1) |
+| `guardar_plato(...)` · `cambiar_disponibilidad_plato(plato, disponible)` | Solo gerencia; auditan el cambio de precio y agotar o reponer un plato (S2) |
 | `mesas_disponibles(fecha, hora, personas, zona)` | Busca la mesa más ajustada que esté libre |
 | `reservar_mesa(datos)` | Registra la reserva y encola la confirmación |
 | `enviar_comanda(servicio, items)` | Valida disponibilidad, copia precios y avisa a cada partida |
@@ -133,7 +134,7 @@ create policy reservas_lectura on reservas for select
 
 Para los roles con dos pasos (hoy `gerencia`), `mi_negocio()` y `mi_rol()` devuelven `null` si la sesión no completó el segundo factor (`aal2`). Está implementado en S1 con `rol_exige_dos_pasos()`.
 
-- Las vistas públicas `web_*` exponen solo columnas elegidas, sin costos ni datos personales.
+- Las vistas públicas `web_*` exponen solo columnas elegidas, sin costos ni datos personales. Hechas en S2: `web_negocio`, `web_carta` (solo platos activos y disponibles, y solo si el negocio tiene el módulo `carta`) y `web_horario`. Se les quita todo permiso salvo `select`, porque una vista simple es modificable.
 - El usuario `anon` no lee ninguna tabla directamente.
 - Toda función `security definer` fija su `search_path` y revoca `execute` a `public`.
 
