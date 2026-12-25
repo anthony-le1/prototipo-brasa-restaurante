@@ -63,6 +63,14 @@
 - Panel: `/panel/mesa/[id]` (abrir mesa, pedir, ver comandas con subtotal, marcar servida, anular) y `/panel/cocina` (tarjetas por mesa con minutos, filtro por partida, borde y texto «Retrasada» a los 15 minutos, aviso sin conexión). Desde el plano se toca una mesa para atenderla.
 - Pruebas: `supabase/tests/comandas.sql` (plato agotado rechazado, precio congelado, cocina sin precios, roles, anulación auditada, aislamiento y borrado de notas). Verificado en navegador: mesero abre M5 y envía 2 platos; cocina los ve con su nota, filtra por partida, marca listo y la comanda pasa a lista.
 
+**S5 · Cuenta, recetas e insumos y cierre de mesa**
+
+- Tablas `insumos`, `recetas`, `movimientos_insumo` (libro que no se edita ni se borra) y `pagos_mesa`; solo gerencia lee costos, insumos y cobros.
+- **El costo del plato sale de la receta** (`costeo_platos`): cambia el costo de un insumo o la cantidad de la receta y el costo y el margen se recalculan. Probado en `supabase/tests/cuenta.sql`.
+- `cuenta_servicio` (subtotal + IVA, tomando los precios congelados de la comanda), `pedir_cuenta` (el plano muestra «Cuenta pedida») y `cerrar_mesa`: exige comandas servidas, registra el pago (efectivo, tarjeta o transferencia), cierra el servicio y la reserva, **descuenta los insumos** según la receta y **marca agotado** el plato que ya no alcanza para una porción (auditado como `plato_agotado_auto`).
+- Panel: la mesa muestra subtotal, IVA y total, y cobra y cierra; `/panel/recetas` (costo, margen, porciones posibles y editor de ingredientes) y `/panel/insumos` (stock, mínimo con aviso, compras y ajustes). Seed con 10 insumos y 10 líneas de receta ficticias.
+- Verificado en navegador: cobro rechazado con comanda sin servir; con todo servido, $42,00 + IVA $6,30 = $48,30; el stock bajó 220 g de lomo, 6 higos y 120 g de queso, y quedaron los movimientos.
+
 ## En curso 🔄
 
 - Confirmar la CI en verde en GitHub después del primer push (nada está subido a GitHub todavía).
@@ -73,7 +81,8 @@
 
 - **S3:** falta la confirmación por WhatsApp o correo (S6); hoy el estado se ve en el enlace. No hay edición del plano ni de mesas desde el panel (seed). El cálculo de horas usa el huso `-05:00` fijo en el panel. Sin captura del plano ni del formulario para el README. Sin pg_cron para anonimizar (S7).
 - **S4:** la pantalla de cocina se actualiza cada 3 s (no Realtime: D-19); la meta de «menos de 1 segundo» se mide al conectar Realtime o con un canal propio. «Probar sin conexión» queda como aviso, sin cola local. La cocina no se limita por partida de usuario. Sin captura de cocina ni mesa para el README. Falta el cobro (S5): el subtotal no incluye impuestos ni propina.
-- **D-15 a D-19** esperan tu aprobación (`docs/DECISIONES.md`).
+- **S5:** IVA 15 % y sin propina ni servicio (D-20, supuesto). Un cobro por mesa (sin pagos mixtos ni anulación de cobro ni cuentas divididas). El stock puede quedar negativo. Reponer stock no vuelve a poner disponible un plato agotado automáticamente: lo hace gerencia desde Carta. Sin factura electrónica (fuera de la versión 1). Sin captura de insumos, recetas ni cuenta para el README.
+- **D-15 a D-20** esperan tu aprobación (`docs/DECISIONES.md`).
 - **Captura de la pantalla de acceso** para el README (regla de cambio visual): falta.
 - **Intentos de código TOTP:** solo los limita Auth (30 verificaciones cada 5 minutos por IP). Un hook `mfa_verification_attempt` los bloquearía como a la contraseña.
 - **Primera activación de dos pasos:** quien sepa la contraseña de una gerencia aún sin dos pasos podría activarlos antes que ella. Se reduce al hacerlo justo después de aceptar la invitación.
@@ -84,5 +93,5 @@
 
 ## Siguiente ⏭️
 
-- **S5 · Cuenta, recetas e insumos y cierre de mesa**.
+- **S6 · WhatsApp y avisos**, luego **S7 · Cierre** (reportes, retención con pg_cron, respaldos).
 - Antes de S2: responder las preguntas para el primer cliente de `docs/DECISIONES.md`.

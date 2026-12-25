@@ -6,7 +6,14 @@ import { Input } from "@/components/ui/input";
 import { MensajeForm } from "@/components/panel/mensaje-form";
 import type { EstadoForm } from "@/lib/auth/estado";
 import { formatoDinero } from "@/lib/dinero";
-import { abrirMesa, anularComanda, enviarComanda, marcarServida } from "./acciones";
+import {
+  abrirMesa,
+  anularComanda,
+  cobrarYCerrar,
+  enviarComanda,
+  marcarServida,
+  pedirCuenta,
+} from "./acciones";
 
 const inicial: EstadoForm = {};
 
@@ -107,6 +114,48 @@ export function AccionesComanda({
         </form>
       ) : null}
       <MensajeForm estado={resServida.error || resServida.ok ? resServida : resAnular} />
+    </div>
+  );
+}
+
+export function AccionesCuenta({
+  servicioId,
+  cuentaPedida,
+}: {
+  servicioId: string;
+  cuentaPedida: boolean;
+}) {
+  const [resPedir, accionPedir, pidiendo] = useActionState(pedirCuenta, inicial);
+  const [resCobrar, accionCobrar, cobrando] = useActionState(cobrarYCerrar, inicial);
+  return (
+    <div className="flex flex-col gap-3">
+      <MensajeForm estado={resPedir.error || resPedir.ok ? resPedir : resCobrar} />
+      <div className="flex flex-wrap items-end gap-3">
+        {!cuentaPedida ? (
+          <form action={accionPedir}>
+            <input type="hidden" name="servicio" value={servicioId} />
+            <Button type="submit" variant="outline" disabled={pidiendo}>
+              Pedir la cuenta
+            </Button>
+          </form>
+        ) : null}
+        <form action={accionCobrar} className="flex flex-wrap items-end gap-2">
+          <input type="hidden" name="servicio" value={servicioId} />
+          <select
+            name="metodo"
+            defaultValue="efectivo"
+            aria-label="Forma de pago"
+            className="h-8 border border-input bg-background px-2 text-sm"
+          >
+            <option value="efectivo">Efectivo</option>
+            <option value="tarjeta">Tarjeta</option>
+            <option value="transferencia">Transferencia</option>
+          </select>
+          <Button type="submit" disabled={cobrando}>
+            {cobrando ? "Cobrando…" : "Cobrar y cerrar la mesa"}
+          </Button>
+        </form>
+      </div>
     </div>
   );
 }

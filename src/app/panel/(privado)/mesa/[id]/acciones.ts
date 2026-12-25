@@ -94,3 +94,43 @@ export async function anularComanda(_previo: EstadoForm, formData: FormData): Pr
   refrescar();
   return { ok: "Comanda anulada." };
 }
+
+export async function pedirCuenta(_previo: EstadoForm, formData: FormData): Promise<EstadoForm> {
+  await requerirPerfil(["mesero", "gerencia"]);
+  const servicio = z.uuid().safeParse(formData.get("servicio"));
+  if (!servicio.success) return { error: "La mesa no es válida." };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("pedir_cuenta", { p_servicio: servicio.data });
+  if (error) return { error: mensajeDeError(error) };
+  refrescar();
+  return { ok: "Cuenta pedida." };
+}
+
+export async function cobrarYCerrar(_previo: EstadoForm, formData: FormData): Promise<EstadoForm> {
+  await requerirPerfil(["mesero", "gerencia"]);
+  const datos = z
+    .object({
+      servicio: z.uuid(),
+      metodo: z.enum(["efectivo", "tarjeta", "transferencia"], "Elige la forma de pago."),
+    })
+    .safeParse({ servicio: formData.get("servicio"), metodo: formData.get("metodo") });
+  if (!datos.success) return { error: primerError(datos.error) };
+
+  const supabase = await createClient();
+  const { data: total, error } = await supabase.rpc("cerrar_mesa", {
+    p_servicio: datos.data.servicio,
+    p_metodo: datos.data.metodo,
+  });
+  if (error) {
+    return {
+      error:
+        error.code === "22023"
+          ? "Todavía hay comandas sin servir (o la forma de pago no es válida)."
+          : mensajeDeError(error),
+    };
+  }
+  refrescar();
+  revalidatePath("/panel/insumos");
+  revalidatePath("/panel/recetas");
+  return { ok: `Mesa cerrada. Cobrado: $${Number(total).toFixed(2).replace(".", ",")}.` };
+}

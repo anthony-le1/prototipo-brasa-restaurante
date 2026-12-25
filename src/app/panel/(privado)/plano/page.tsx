@@ -10,6 +10,7 @@ export const metadata: Metadata = { title: "Plano del salón · Brasa" };
 const ESTADO = {
   libre: { glifo: "○", texto: "Libre", clase: "border-border bg-secondary" },
   reservada: { glifo: "◐", texto: "Reservada", clase: "border-dashed border-primary bg-secondary" },
+  cuenta: { glifo: "◆", texto: "Cuenta pedida", clase: "border-primary bg-primary/20" },
   ocupada: { glifo: "●", texto: "Ocupada", clase: "border-marca-acento-2 bg-marca-acento-2/25" },
 } as const;
 
@@ -30,7 +31,7 @@ export default async function PaginaPlano() {
         <h1 className="font-titulos text-4xl leading-tight">Plano del salón</h1>
         <p className="text-muted-foreground">
           {cuenta("libre")} libres · {cuenta("reservada")} reservadas en la próxima hora ·{" "}
-          {cuenta("ocupada")} ocupadas.{" "}
+          {cuenta("ocupada")} ocupadas · {cuenta("cuenta")} piden la cuenta.{" "}
           <Link href="/panel/plano" className="underline">
             Actualizar
           </Link>

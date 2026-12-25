@@ -106,7 +106,9 @@ El dinero, el stock y los cupos solo cambian mediante funciones. Cada una valida
 | `enviar_comanda(servicio, items)` | Valida disponibilidad, copia precios y avisa a cada partida (S4) |
 | `marcar_servida(comanda)` · `anular_comanda(comanda, motivo)` · `pantalla_cocina()` | Servir, anular (gerencia, con motivo) y la lista de platos de cocina sin precios (S4) |
 | `marcar_listo(item)` | La comanda queda lista cuando todos sus platos lo están |
-| `cerrar_mesa(servicio, metodo)` | Cobra, libera la mesa y descuenta insumos |
+| `cerrar_mesa(servicio, metodo)` | Cobra, libera la mesa, descuenta insumos según la receta y marca agotados (S5) |
+| `cuenta_servicio(servicio)` · `pedir_cuenta(servicio)` | Subtotal, IVA y total con los precios congelados de la comanda (S5) |
+| `guardar_insumo(...)` · `ajustar_stock(insumo, cantidad, tipo, nota)` · `guardar_receta(plato, insumo, cantidad)` · `costeo_platos()` | Solo gerencia; el costo del plato sale de la receta (S5) |
 
 ## Permisos (RLS)
 

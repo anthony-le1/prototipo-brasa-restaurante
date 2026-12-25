@@ -35,6 +35,16 @@ export default async function LayoutPanel({ children }: LayoutProps<"/panel">) {
             </Link>
           ) : null}
           {perfil.rol === "gerencia" ? (
+            <Link href="/panel/recetas" className="px-2 py-2 hover:bg-muted">
+              Recetas y costos
+            </Link>
+          ) : null}
+          {perfil.rol === "gerencia" ? (
+            <Link href="/panel/insumos" className="px-2 py-2 hover:bg-muted">
+              Insumos
+            </Link>
+          ) : null}
+          {perfil.rol === "gerencia" ? (
             <Link href="/panel/usuarios" className="px-2 py-2 hover:bg-muted">
               Usuarios
             </Link>

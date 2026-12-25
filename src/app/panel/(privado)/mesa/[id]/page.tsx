@@ -6,7 +6,7 @@ import { requerirPerfil } from "@/lib/auth/sesion";
 import { formatoDinero } from "@/lib/dinero";
 import { formatoHora } from "@/lib/fechas";
 import { createClient } from "@/lib/supabase/server";
-import { AccionesComanda, BotonAbrirMesa, FormularioPedido } from "./formularios";
+import { AccionesComanda, AccionesCuenta, BotonAbrirMesa, FormularioPedido } from "./formularios";
 
 export const metadata: Metadata = { title: "Mesa · Brasa" };
 
@@ -33,7 +33,7 @@ export default async function PaginaMesa({ params }: PageProps<"/panel/mesa/[id]
   if (!mesa) notFound();
   const { data: servicio } = await supabase
     .from("servicios_mesa")
-    .select("id, abierto_en")
+    .select("id, abierto_en, cuenta_pedida_en")
     .eq("mesa_id", id)
     .eq("estado", "abierto")
     .maybeSingle();
@@ -62,20 +62,6 @@ export default async function PaginaMesa({ params }: PageProps<"/panel/mesa/[id]
             )
         ).data ?? [])
       : [];
-  const precios = new Map(
-    (items.length > 0
-      ? ((
-          await supabase
-            .from("comanda_precios")
-            .select("item_id, precio_unitario")
-            .in(
-              "item_id",
-              items.map((i) => i.id),
-            )
-        ).data ?? [])
-      : []
-    ).map((p) => [p.item_id, Number(p.precio_unitario)]),
-  );
   const platos =
     servicio && puedePedir
       ? (
@@ -92,9 +78,10 @@ export default async function PaginaMesa({ params }: PageProps<"/panel/mesa/[id]
         ).map((p) => ({ id: p.id, nombre: p.nombre, precio: Number(p.precio) }))
       : [];
 
-  const subtotal = items
-    .filter((i) => !i.anulado)
-    .reduce((suma, i) => suma + i.cantidad * (precios.get(i.id) ?? 0), 0);
+  const cuenta =
+    servicio && puedePedir
+      ? (await supabase.rpc("cuenta_servicio", { p_servicio: servicio.id })).data?.[0]
+      : undefined;
 
   return (
     <main className="flex max-w-4xl flex-col gap-8">
@@ -163,14 +150,20 @@ export default async function PaginaMesa({ params }: PageProps<"/panel/mesa/[id]
                 </article>
               ))
             )}
-            {items.length > 0 ? (
-              <p className="text-right">
-                Subtotal de la mesa: <strong>{formatoDinero(subtotal)}</strong>
-                <span className="block text-sm text-muted-foreground">
-                  Sin impuestos ni propina: la cuenta llega en S5.
-                </span>
-              </p>
+            {cuenta && items.length > 0 ? (
+              <dl className="ml-auto grid w-full max-w-xs grid-cols-2 gap-y-1 text-right">
+                <dt className="text-muted-foreground">Subtotal</dt>
+                <dd>{formatoDinero(cuenta.subtotal)}</dd>
+                <dt className="text-muted-foreground">IVA</dt>
+                <dd>{formatoDinero(cuenta.iva)}</dd>
+                <dt className="font-medium">Total</dt>
+                <dd className="font-medium">{formatoDinero(cuenta.total)}</dd>
+              </dl>
             ) : null}
+            <AccionesCuenta
+              servicioId={servicio.id}
+              cuentaPedida={Boolean(servicio.cuenta_pedida_en)}
+            />
           </section>
 
           <section aria-labelledby="titulo-pedido" className="flex flex-col gap-4">
