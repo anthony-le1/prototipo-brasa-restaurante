@@ -1,0 +1,13 @@
+.next
+node_modules
+package-lock.json
+src/types/database.ts
+supabase/migrations
+supabase/seed.sql
+supabase/tests
+supabase/config.jsonc
+supabase/README.md
+docs
+public
+*.md
+agente

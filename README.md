@@ -2,7 +2,7 @@
 
 Sistema web para restaurantes: **sitio público con carta y reservas**, **panel del servicio** (salón, comandas, carta e insumos) y **agente de WhatsApp**.
 
-**Estado:** prototipo visual terminado · agente de WhatsApp de prueba en `agente/`; el resto del sistema todavía no empieza · **Actualizado:** 2026-12-24
+**Estado:** S0 · Cimientos en curso: Next.js y Supabase local listos, prototipo visual en `docs/prototipo/` y agente de WhatsApp de prueba en `agente/` · **Actualizado:** 2026-12-24
 
 ![Portada de Brasa](docs/portada.jpg)
 
@@ -481,17 +481,34 @@ Hoy la raíz contiene el prototipo. En la S0 se mueve a `docs/prototipo/` y qued
 | S6 · WhatsApp y avisos | Agente, confirmación y cancelación | Una cancelación libera la mesa |
 | S7 · Cierre | Pruebas completas, OWASP ZAP, accesibilidad, respaldo y manuales | Restaurar un respaldo funciona |
 
-**Este plan no ha empezado.** Se activa cuando Anthony lo decida o un cliente confirme; antes se revisa el diseño y las preguntas de [Decisiones](docs/DECISIONES.md). Hasta entonces solo se usan datos ficticios.
+**S0 empezó el 2026-12-24** por pedido de Anthony; el avance está en [Estado](docs/ESTADO.md). Las fases S1 en adelante esperan a que Anthony lo decida o un cliente confirme, y antes se revisan las preguntas de [Decisiones](docs/DECISIONES.md). Hasta entonces solo se usan datos ficticios.
 
 **Fuera de la versión 1:** facturación electrónica, pagos en línea y aplicación móvil nativa.
 
 ## Ver el prototipo
 
 ```bash
+cd docs/prototipo
 python -m http.server 8000
 ```
 
-Abre `http://localhost:8000`. El manual de uso está en [Prototipo](docs/PROTOTIPO.md).
+Abre `http://localhost:8000`.
+
+## Levantar el sistema en local
+
+Necesita Node 24 y Docker Desktop abierto.
+
+```bash
+npm install
+cp .env.example .env.local      # pega la anon key que muestra el paso siguiente
+npx supabase start              # base local: API en :55221, Studio en :55223
+npx supabase db reset           # migraciones y datos ficticios
+npm run tipos:bd                # regenera src/types/database.ts
+npm run dev                     # http://localhost:3003
+npm run test:bd                 # pruebas de permisos y RLS
+```
+
+Cada prototipo usa puertos propios, así que pueden correr a la vez sin chocar con GymOS. El manual de uso está en [Prototipo](docs/PROTOTIPO.md).
 
 ---
 

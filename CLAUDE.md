@@ -4,7 +4,7 @@ Instrucciones para cualquier IA o persona que trabaje en este repositorio. Léel
 
 ## Estado
 
-Prototipo visual con datos ficticios. **La construcción del sistema no empieza hasta que Anthony lo pida.** El alcance tampoco está definido: puede ser solo la web, la web con agente o el sistema con panel (ver `docs/CUMPLIMIENTO.md`). No asumas el panel. **Excepción:** `agente/` ya se puede desarrollar; es la prueba del nivel 2, sin panel ni IA. Sus pruebas corren con `npm test` dentro de esa carpeta. No cargues datos reales de personas en este repositorio.
+**S0 · Cimientos en curso** desde el 2026-12-24, por pedido de Anthony. Lee primero `docs/ESTADO.md`: dice qué existe y qué sigue. Las fases S1 en adelante no empiezan hasta que Anthony lo pida. El alcance comercial tampoco está definido: puede ser solo la web, la web con agente o el sistema con panel (ver `docs/CUMPLIMIENTO.md`). No cargues datos reales de personas en este repositorio. El prototipo visual está en `docs/prototipo/` y es la referencia de diseño.
 
 ## Qué leer
 
@@ -27,8 +27,21 @@ Prototipo visual con datos ficticios. **La construcción del sistema no empieza 
 7. **La IA está apagada por defecto.** No decide, no escribe SQL y no elige de qué negocio son los datos.
 8. **No se afirma que el sistema «cumple la ley»** en textos comerciales. Eso lo confirma un abogado.
 
+## Comandos
+
+```bash
+npm run dev                          # Next.js en http://localhost:3003
+npx supabase start                   # Supabase local (Docker); API en :55221
+npx supabase migration new <nombre>  # migración nueva; nunca edites una ya aplicada
+npx supabase db reset                # recrea la base con migraciones y seed
+npm run tipos:bd                     # regenera src/types/database.ts (no se edita a mano)
+npm run test:bd                      # pruebas de permisos y RLS
+npm run lint && npm run format:check && npm run build
+```
+
 ## Al terminar
 
+- Actualiza `docs/ESTADO.md`: qué quedó hecho, archivos o tablas nuevas y qué sigue.
 - Cambio visual: actualiza la captura y el registro de cambios de diseño del README.
 - Decisión nueva: anótala en `docs/DECISIONES.md`.
 - Tabla nueva: agrega su política RLS y su prueba en el mismo cambio.

@@ -5,3 +5,23 @@ Thumbs.db
 node_modules/
 .env
 *.log
+
+# Next.js y Supabase (S0)
+/node_modules
+/.next/
+/out/
+/build
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+supabase/.env
+supabase/.temp/
+supabase/.branches/
+.vercel
+respaldos/
+*.dump
+*.dump.gpg
+*.pem
+npm-debug.log*
