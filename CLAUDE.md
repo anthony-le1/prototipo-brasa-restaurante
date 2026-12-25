@@ -4,7 +4,7 @@ Instrucciones para cualquier IA o persona que trabaje en este repositorio. Léel
 
 ## Estado
 
-**S0 · Cimientos en curso** desde el 2026-12-24, por pedido de Anthony. Lee primero `docs/ESTADO.md`: dice qué existe y qué sigue. Las fases S1 en adelante no empiezan hasta que Anthony lo pida. El alcance comercial tampoco está definido: puede ser solo la web, la web con agente o el sistema con panel (ver `docs/CUMPLIMIENTO.md`). No cargues datos reales de personas en este repositorio. El prototipo visual está en `docs/prototipo/` y es la referencia de diseño.
+**S0 a S5 hechas; S6 y S7 parciales** (2026-12-24 y 25), por pedido de Anthony. Lee primero `docs/ESTADO.md`: dice qué existe y qué falta. Falta el agente de WhatsApp (necesita cuenta de Meta y decisión sobre IA, ver `docs/IA.md`), y las decisiones D-15 a D-21 esperan su aprobación. El alcance comercial asumido es el nivel 3, sistema con panel (ver `docs/CUMPLIMIENTO.md`). No cargues datos reales de personas en este repositorio. El prototipo visual está en `docs/prototipo/` y es la referencia de diseño; `docs/MANUAL.md` explica el uso por rol.
 
 ## Qué leer
 
