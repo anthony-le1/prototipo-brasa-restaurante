@@ -49,6 +49,32 @@ isOneToOne: false
       referencedColumns: ["id","negocio_id"]
     }
                   ]
+                },"avisos": {
+                  Row: {
+                    "canal": string,"creado_en": string,"estado": string,"gestionado_en": string | null,"gestionado_por": string | null,"id": string,"negocio_id": string,"reserva_id": string,"tipo": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "canal"?: string,"creado_en"?: string,"estado"?: string,"gestionado_en"?: string | null,"gestionado_por"?: string | null,"id"?: string,"negocio_id": string,"reserva_id": string,"tipo"?: string
+                  }
+                  Update: {
+                    "canal"?: string,"creado_en"?: string,"estado"?: string,"gestionado_en"?: string | null,"gestionado_por"?: string | null,"id"?: string,"negocio_id"?: string,"reserva_id"?: string,"tipo"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "avisos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "avisos_reserva_id_negocio_id_fkey"
+      columns: ["reserva_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "reservas"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
                 },"categorias_carta": {
                   Row: {
                     "activo": boolean,"id": string,"negocio_id": string,"nombre": string,"orden": number
@@ -703,6 +729,9 @@ isOneToOne: false
                            },
 "invitar_usuario":
 { Args: { "p_correo": string,"p_nombre": string,"p_rol": string }; Returns: string
+                           },
+"marcar_aviso":
+{ Args: { "p_aviso": string,"p_estado": string }; Returns: undefined
                            },
 "marcar_listo":
 { Args: { "p_item": string }; Returns: string
