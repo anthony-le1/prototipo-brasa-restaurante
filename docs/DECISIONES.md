@@ -21,6 +21,7 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-15 | Dos pasos (TOTP) obligatorios solo para `gerencia`; el resto entra con contraseña | El README pide dos pasos para los roles con acceso amplio. Es una sola función SQL (`rol_exige_dos_pasos`), así que ampliarlo es un cambio de una línea | **Propuesta** (S1) |
 | D-16 | El bloqueo de 3 intentos vive en la base (Auth Hook `password_verification_attempt`) | La clave pública permite llamar a la API sin pasar por la pantalla; un bloqueo solo en la interfaz se salta | **Propuesta** (S1) |
 | D-17 | Sin registro público: las cuentas nacen de una invitación de gerencia, y un disparador crea el perfil | Evita que el servidor escriba perfiles con la clave de servicio; la clave solo envía el correo | **Propuesta** (S1) |
+| D-18 | Turno de 90 min, limpieza de 15, anticipación mínima de 60 y reserva hasta 60 días antes; la mesa se asigna sola (la más ajustada libre) | Son supuestos para poder mostrar el flujo; cada restaurante los cambia en `negocios`. Hay que confirmarlos con el primer cliente | **Propuesta** (S3) |
 
 ## Preguntas para el primer cliente
 

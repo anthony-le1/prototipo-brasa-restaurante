@@ -40,15 +40,29 @@
 - Seed: la carta del prototipo (8 platos; el ceviche viene agotado a propósito) y el horario martes a domingo.
 - Pruebas: `supabase/tests/carta.sql` (la web solo ve lo disponible, módulo contratado, roles, aislamiento entre negocios y auditoría de precios). Verificado en navegador: agotar un plato lo quita de la web y editar un precio lo cambia.
 
+**S3 · Reservas y salón**
+
+- Tablas `zonas`, `mesas` y `reservas` con RLS. La regla principal vive en la base: una restricción de exclusión (`btree_gist`) impide que **la misma mesa se reserve dos veces en horarios que se cruzan**; probado con cruce, horario contiguo, cancelación y reserva simultánea.
+- Duración del turno (90 min), limpieza (15), anticipación mínima (60) y días máximos (60) son columnas de `negocios` (supuestos, ver D-18).
+- Reserva web en `/reservar`: día y personas → horas libres → nombre, celular, nota opcional y casilla de consentimiento sin marcar (más un campo trampa). Funciones solo para `service_role`; el negocio sale del servidor (`NEGOCIO_SLUG`). Límite de 5 solicitudes por hora por persona (código irreversible de la IP) y 60 por negocio. Guarda el consentimiento (`atender_reserva`, canal web, versión del aviso).
+- `/reserva/[token]`: estado y cancelación con un enlace secreto; no muestra celular ni nota y vence un día después del turno.
+- `/privacidad`: aviso **borrador** (versión `borrador-2026-12`), pendiente de abogado.
+- Panel `/panel/reservas` (anfitrión y gerencia): lista por día, confirmar, sentar, no asistió, cancelar, mover de mesa y crear reserva telefónica (exige marcar que se informó el aviso). Las transiciones de estado se validan en la base.
+- Panel `/panel/plano` (anfitrión, mesero y gerencia): mesas por zona con estado libre, reservada (próxima hora) u ocupada con glifo y texto, **sin nombres ni celulares**.
+- La nota de una reserva (puede ser una alergia: dato de salud) se borra sola al terminar o cancelar. `anonimizar_reservas_antiguas()` existe para programarla con pg_cron en S7.
+- Seed: zonas Salón y Terraza, 12 mesas, 5 reservas de ejemplo, y usuarios de demostración `anfitrion@`, `mesero@` y `cocina@brasa-demo.test` (clave `Demo12345!`).
+- Pruebas: `supabase/tests/reservas.sql`. Verificado en navegador: la reserva web sin consentimiento se rechaza conservando lo escrito, una con consentimiento crea la reserva y su auditoría, y cancelar desde el enlace libera la mesa.
+
 ## En curso 🔄
 
 - Confirmar la CI en verde en GitHub después del primer push (nada está subido a GitHub todavía).
 
 ## Pendiente o por decidir
 
-- **S2:** la entrada con video de fuego, la salsa animada y el recorrido por actos del prototipo no se portaron; son la «firma» del diseño y se hacen al pulir la presentación. Las reservas del sitio van por WhatsApp hasta S3. Falta la captura del sitio para el README. Las fotos siguen sin licencia confirmada. El panel no sube fotos de platos (la columna `imagen` acepta solo rutas de `/public/img`). No hay panel para categorías, partidas ni horario: se cargan por seed.
+- **S2:** la entrada con video de fuego, la salsa animada y el recorrido por actos del prototipo no se portaron; son la «firma» del diseño y se hacen al pulir la presentación. Falta la captura del sitio para el README. Las fotos siguen sin licencia confirmada. El panel no sube fotos de platos (la columna `imagen` acepta solo rutas de `/public/img`). No hay panel para categorías, partidas ni horario: se cargan por seed.
 
-- **D-15, D-16 y D-17** esperan tu aprobación (`docs/DECISIONES.md`).
+- **S3:** falta la confirmación por WhatsApp o correo (S6); hoy el estado se ve en el enlace. No hay edición del plano ni de mesas desde el panel (seed). El cálculo de horas usa el huso `-05:00` fijo en el panel. Sin captura del plano ni del formulario para el README. Sin pg_cron para anonimizar (S7).
+- **D-15 a D-18** esperan tu aprobación (`docs/DECISIONES.md`).
 - **Captura de la pantalla de acceso** para el README (regla de cambio visual): falta.
 - **Intentos de código TOTP:** solo los limita Auth (30 verificaciones cada 5 minutos por IP). Un hook `mfa_verification_attempt` los bloquearía como a la contraseña.
 - **Primera activación de dos pasos:** quien sepa la contraseña de una gerencia aún sin dos pasos podría activarlos antes que ella. Se reduce al hacerlo justo después de aceptar la invitación.
@@ -59,5 +73,5 @@
 
 ## Siguiente ⏭️
 
-- **S3 · Reservas y salón**, cuando Anthony lo pida.
+- **S4 · Comandas y cocina**, cuando Anthony lo pida (o siguiendo el plan nocturno).
 - Antes de S2: responder las preguntas para el primer cliente de `docs/DECISIONES.md`.

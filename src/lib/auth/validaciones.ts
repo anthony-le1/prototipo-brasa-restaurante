@@ -40,3 +40,9 @@ export function destinoSeguro(valor: unknown): string {
 export function primerError(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Revisa los datos.";
 }
+
+// Quita espacios y signos; un celular ecuatoriano escrito con 0 inicial (0991234567) pasa a 593991234567.
+export function normalizarCelular(valor: string): string {
+  const limpio = valor.replace(/[\s\-+()]/g, "");
+  return /^0[0-9]{9}$/.test(limpio) ? `593${limpio.slice(1)}` : limpio;
+}

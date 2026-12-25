@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { nombresAlergenos } from "@/lib/alergenos";
 import { formatoDinero } from "@/lib/dinero";
 import { resumirHorario } from "@/lib/horario";
@@ -73,12 +74,12 @@ export default async function Inicio() {
           <p className="mt-6 max-w-md text-lg text-muted-foreground">
             Cocina a la brasa, producto de temporada y una carta corta.
           </p>
-          <a
-            href="#reservar"
+          <Link
+            href="/reservar"
             className="mt-10 inline-block rounded-full bg-primary px-8 py-4 text-sm tracking-[0.08em] text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5"
           >
             Reservar mesa
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -162,21 +163,24 @@ export default async function Inicio() {
               Tu mesa, sin esperas
             </h2>
             <p className="max-w-md text-muted-foreground">
-              Escríbenos por WhatsApp con el día, la hora y cuántas personas son. Te confirmamos en
-              pocos minutos.
+              Elige el día, la hora y cuántas personas son. Te confirmamos en pocos minutos.
             </p>
+            <Link
+              href="/reservar"
+              className="self-start rounded-full bg-primary px-8 py-4 text-sm tracking-[0.08em] text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              Elegir día y hora
+            </Link>
             {enlaceReserva ? (
               <a
                 href={enlaceReserva}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="self-start rounded-full bg-primary px-8 py-4 text-sm tracking-[0.08em] text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5"
+                className="self-start text-sm underline"
               >
-                Reservar por WhatsApp
+                Prefiero escribir por WhatsApp
               </a>
-            ) : (
-              <p className="text-muted-foreground">Pronto podrás reservar desde aquí.</p>
-            )}
+            ) : null}
           </div>
         </div>
       </section>

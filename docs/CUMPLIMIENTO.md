@@ -100,7 +100,10 @@ Pueden pedir acceso, corrección, eliminación, oposición y una copia de sus da
 | Clientes sin actividad | 24 meses; luego se anonimizan |
 | Conversaciones de WhatsApp | 12 meses |
 | IP en la auditoría | 90 días |
-| IP para limitar abusos | 7 días |
+| IP para limitar abusos | 7 días (se guarda un código irreversible, no la IP) |
+| Nota de una reserva (puede ser una alergia: dato de salud) | Se borra al terminar o cancelar la reserva |
+| Nombre y celular de una reserva | 12 meses; luego se anonimizan (`anonimizar_reservas_antiguas`) |
+| Consentimiento de reserva | Mientras exista la reserva; versión del aviso guardada |
 | Respaldos | 30 días |
 
 Pasar de 3 años suma puntos de gran escala. Los documentos contables siguen los plazos tributarios, fuera de este sistema.
