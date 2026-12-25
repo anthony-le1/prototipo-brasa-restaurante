@@ -72,8 +72,9 @@ begin
   insert into perfiles (id, negocio_id, nombre, rol) values (v_ger_b, v_neg_b, 'Gerencia B', 'gerencia');
   insert into auditoria (negocio_id, accion, tabla) values (v_neg_a, 'prueba', 'negocios');
 
+  -- La gerencia exige dos pasos (S1): la sesión de prueba ya los completó
   perform set_config('request.jwt.claims',
-    json_build_object('sub', v_ger_b, 'role', 'authenticated')::text, true);
+    json_build_object('sub', v_ger_b, 'role', 'authenticated', 'aal', 'aal2')::text, true);
   set local role authenticated;
   select count(*) into v_filas from negocios;
   assert v_filas = 1, 'La gerencia de B ve otros negocios';

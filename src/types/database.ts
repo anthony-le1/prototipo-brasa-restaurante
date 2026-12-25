@@ -83,6 +83,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"invitaciones": {
+                  Row: {
+                    "correo": string,"creado_en": string,"id": string,"invitado_por": string,"negocio_id": string,"nombre": string,"rol": string,"usada_en": string | null,"vence_en": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "correo": string,"creado_en"?: string,"id"?: string,"invitado_por": string,"negocio_id": string,"nombre": string,"rol": string,"usada_en"?: string | null,"vence_en"?: string
+                  }
+                  Update: {
+                    "correo"?: string,"creado_en"?: string,"id"?: string,"invitado_por"?: string,"negocio_id"?: string,"nombre"?: string,"rol"?: string,"usada_en"?: string | null,"vence_en"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invitaciones_invitado_por_negocio_id_fkey"
+      columns: ["invitado_por","negocio_id"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "invitaciones_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"limites_peticiones": {
                   Row: {
                     "clave": string,"conteo": number,"ventana_inicio": string
@@ -177,8 +203,20 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "consumir_cuota":
+            "cambiar_estado_perfil":
+{ Args: { "p_activo": boolean,"p_perfil": string }; Returns: undefined
+                           },
+"cambiar_rol":
+{ Args: { "p_perfil": string,"p_rol": string }; Returns: undefined
+                           },
+"consumir_cuota":
 { Args: { "p_clave": string,"p_limite": number,"p_ventana_segundos": number }; Returns: boolean
+                           },
+"hook_verificacion_contrasena":
+{ Args: { "event": Json }; Returns: Json
+                           },
+"invitar_usuario":
+{ Args: { "p_correo": string,"p_nombre": string,"p_rol": string }; Returns: string
                            },
 "mi_negocio":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -188,6 +226,9 @@ isOneToOne: false
                            },
 "registrar_auditoria":
 { Args: { "p_accion": string,"p_detalle"?: Json,"p_registro_id": string,"p_tabla": string }; Returns: undefined
+                           },
+"rol_exige_dos_pasos":
+{ Args: { "p_rol": string }; Returns: boolean
                            }
           }
           Enums: {
