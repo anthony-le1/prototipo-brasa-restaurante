@@ -2,7 +2,7 @@
 
 Sistema web para restaurantes: **sitio público con carta y reservas**, **panel del servicio** (salón, comandas, carta e insumos) y **agente de WhatsApp**.
 
-**Estado:** prototipo visual terminado · la construcción todavía no empieza; esta guía se completa primero · **Actualizado:** 2026-12-24
+**Estado:** prototipo visual terminado · agente de WhatsApp de prueba en `agente/`; el resto del sistema todavía no empieza · **Actualizado:** 2026-12-24
 
 ![Portada de Brasa](docs/portada.jpg)
 
@@ -21,6 +21,7 @@ Sistema web para restaurantes: **sitio público con carta y reservas**, **panel 
 - [IA](docs/IA.md): qué puede hacer un modelo, qué no y qué exige activarlo
 - [Contrato, borrador](docs/legal/CONTRATO-BORRADOR.md): para revisar con un abogado
 - [CLAUDE.md](CLAUDE.md): reglas para trabajar en este repositorio
+- [Agente de WhatsApp](agente/README.md): versión de prueba que ya funciona, sin IA
 - [Prototipo](docs/PROTOTIPO.md): cómo abrirlo, manual de uso y créditos
 
 **Alcance sin definir.** Puede venderse como página web, como web con agente de WhatsApp o como sistema con panel. Este README describe el alcance completo; los [niveles](docs/CUMPLIMIENTO.md) indican qué cambia.
