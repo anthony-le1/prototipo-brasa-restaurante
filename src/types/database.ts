@@ -49,6 +49,26 @@ isOneToOne: false
       referencedColumns: ["id","negocio_id"]
     }
                   ]
+                },"categorias_carta": {
+                  Row: {
+                    "activo": boolean,"id": string,"negocio_id": string,"nombre": string,"orden": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"id"?: string,"negocio_id": string,"nombre": string,"orden"?: number
+                  }
+                  Update: {
+                    "activo"?: boolean,"id"?: string,"negocio_id"?: string,"nombre"?: string,"orden"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "categorias_carta_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"consentimientos": {
                   Row: {
                     "aceptado_en": string,"canal": string,"finalidad": string,"id": string,"negocio_id": string,"retirado_en": string | null,"titular_id": string,"titular_tipo": string,"version_politica": string
@@ -63,6 +83,26 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "consentimientos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"horario_atencion": {
+                  Row: {
+                    "abre": string,"cierra": string,"dia_semana": number,"id": string,"negocio_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "abre": string,"cierra": string,"dia_semana": number,"id"?: string,"negocio_id": string
+                  }
+                  Update: {
+                    "abre"?: string,"cierra"?: string,"dia_semana"?: number,"id"?: string,"negocio_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "horario_atencion_negocio_id_fkey"
       columns: ["negocio_id"]
 isOneToOne: false
       referencedRelation: "negocios"
@@ -177,6 +217,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"partidas": {
+                  Row: {
+                    "activo": boolean,"id": string,"negocio_id": string,"nombre": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"id"?: string,"negocio_id": string,"nombre": string
+                  }
+                  Update: {
+                    "activo"?: boolean,"id"?: string,"negocio_id"?: string,"nombre"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "partidas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"perfiles": {
                   Row: {
                     "activo": boolean,"creado_en": string,"id": string,"negocio_id": string,"nombre": string,"rol": string
@@ -197,13 +257,78 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"platos": {
+                  Row: {
+                    "activo": boolean,"alergenos": (string)[],"categoria_id": string,"creado_en": string,"descripcion": string,"disponible": boolean,"id": string,"imagen": string | null,"negocio_id": string,"nombre": string,"orden": number,"partida_id": string | null,"precio": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"alergenos"?: (string)[],"categoria_id": string,"creado_en"?: string,"descripcion"?: string,"disponible"?: boolean,"id"?: string,"imagen"?: string | null,"negocio_id": string,"nombre": string,"orden"?: number,"partida_id"?: string | null,"precio": number
+                  }
+                  Update: {
+                    "activo"?: boolean,"alergenos"?: (string)[],"categoria_id"?: string,"creado_en"?: string,"descripcion"?: string,"disponible"?: boolean,"id"?: string,"imagen"?: string | null,"negocio_id"?: string,"nombre"?: string,"orden"?: number,"partida_id"?: string | null,"precio"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "platos_categoria_id_negocio_id_fkey"
+      columns: ["categoria_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "categorias_carta"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "platos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "platos_partida_id_negocio_id_fkey"
+      columns: ["partida_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "partidas"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
                 }
           }
           Views: {
-            [_ in never]: never
+            "web_carta": {
+                  Row: {
+                    "alergenos": (string)[],"categoria": string,"categoria_orden": number,"descripcion": string,"id": string,"imagen": string | null,"negocio": string,"nombre": string,"orden": number,"precio": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"web_horario": {
+                  Row: {
+                    "abre": string,"cierra": string,"dia_semana": number,"negocio": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"web_negocio": {
+                  Row: {
+                    "correo": string | null,"direccion": string | null,"nombre": string,"slug": string,"whatsapp": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "correo"?: string | null,"direccion"?: string | null,"nombre"?: string | null,"slug"?: string | null,"whatsapp"?: string | null
+                         }
+                        Update: {
+                           "correo"?: string | null,"direccion"?: string | null,"nombre"?: string | null,"slug"?: string | null,"whatsapp"?: string | null
+                         }
+                        Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
-            "cambiar_estado_perfil":
+            "cambiar_disponibilidad_plato":
+{ Args: { "p_disponible": boolean,"p_plato": string }; Returns: undefined
+                           },
+"cambiar_estado_perfil":
 { Args: { "p_activo": boolean,"p_perfil": string }; Returns: undefined
                            },
 "cambiar_rol":
@@ -211,6 +336,9 @@ isOneToOne: false
                            },
 "consumir_cuota":
 { Args: { "p_clave": string,"p_limite": number,"p_ventana_segundos": number }; Returns: boolean
+                           },
+"guardar_plato":
+{ Args: { "p_activo"?: boolean,"p_alergenos": (string)[],"p_categoria_id": string,"p_descripcion": string,"p_id": string,"p_nombre": string,"p_partida_id": string,"p_precio": number }; Returns: string
                            },
 "hook_verificacion_contrasena":
 { Args: { "event": Json }; Returns: Json
