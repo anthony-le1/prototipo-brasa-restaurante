@@ -199,6 +199,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"insumos": {
+                  Row: {
+                    "activo": boolean,"costo_unitario": number,"id": string,"negocio_id": string,"nombre": string,"stock": number,"stock_minimo": number,"unidad": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"costo_unitario": number,"id"?: string,"negocio_id": string,"nombre": string,"stock"?: number,"stock_minimo"?: number,"unidad": string
+                  }
+                  Update: {
+                    "activo"?: boolean,"costo_unitario"?: number,"id"?: string,"negocio_id"?: string,"nombre"?: string,"stock"?: number,"stock_minimo"?: number,"unidad"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "insumos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"intentos_login": {
                   Row: {
                     "actualizado_en": string,"bloqueado_hasta": string | null,"correo": string,"intentos": number
@@ -293,6 +313,38 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"movimientos_insumo": {
+                  Row: {
+                    "cantidad": number,"comanda_item_id": string | null,"creado_en": string,"creado_por": string | null,"id": string,"insumo_id": string,"negocio_id": string,"nota": string,"tipo": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cantidad": number,"comanda_item_id"?: string | null,"creado_en"?: string,"creado_por"?: string | null,"id"?: string,"insumo_id": string,"negocio_id": string,"nota"?: string,"tipo": string
+                  }
+                  Update: {
+                    "cantidad"?: number,"comanda_item_id"?: string | null,"creado_en"?: string,"creado_por"?: string | null,"id"?: string,"insumo_id"?: string,"negocio_id"?: string,"nota"?: string,"tipo"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "movimientos_insumo_comanda_item_id_negocio_id_fkey"
+      columns: ["comanda_item_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "comanda_items"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "movimientos_insumo_insumo_id_negocio_id_fkey"
+      columns: ["insumo_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "insumos"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "movimientos_insumo_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"negocio_modulos": {
                   Row: {
                     "activado_en": string,"activo": boolean,"modulo_codigo": string,"negocio_id": string
@@ -321,17 +373,43 @@ isOneToOne: false
                   ]
                 },"negocios": {
                   Row: {
-                    "activo": boolean,"color_primario": string | null,"color_secundario": string | null,"correo": string | null,"creado_en": string,"direccion": string | null,"duracion_turno_min": number,"id": string,"limpieza_min": number,"logo_url": string | null,"nombre": string,"razon_social": string | null,"reserva_anticipacion_min": number,"reserva_dias_max": number,"ruc": string | null,"slug": string,"whatsapp": string | null,"zona_horaria": string
+                    "activo": boolean,"color_primario": string | null,"color_secundario": string | null,"correo": string | null,"creado_en": string,"direccion": string | null,"duracion_turno_min": number,"id": string,"iva_pct": number,"limpieza_min": number,"logo_url": string | null,"nombre": string,"razon_social": string | null,"reserva_anticipacion_min": number,"reserva_dias_max": number,"ruc": string | null,"slug": string,"whatsapp": string | null,"zona_horaria": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "activo"?: boolean,"color_primario"?: string | null,"color_secundario"?: string | null,"correo"?: string | null,"creado_en"?: string,"direccion"?: string | null,"duracion_turno_min"?: number,"id"?: string,"limpieza_min"?: number,"logo_url"?: string | null,"nombre": string,"razon_social"?: string | null,"reserva_anticipacion_min"?: number,"reserva_dias_max"?: number,"ruc"?: string | null,"slug": string,"whatsapp"?: string | null,"zona_horaria"?: string
+                    "activo"?: boolean,"color_primario"?: string | null,"color_secundario"?: string | null,"correo"?: string | null,"creado_en"?: string,"direccion"?: string | null,"duracion_turno_min"?: number,"id"?: string,"iva_pct"?: number,"limpieza_min"?: number,"logo_url"?: string | null,"nombre": string,"razon_social"?: string | null,"reserva_anticipacion_min"?: number,"reserva_dias_max"?: number,"ruc"?: string | null,"slug": string,"whatsapp"?: string | null,"zona_horaria"?: string
                   }
                   Update: {
-                    "activo"?: boolean,"color_primario"?: string | null,"color_secundario"?: string | null,"correo"?: string | null,"creado_en"?: string,"direccion"?: string | null,"duracion_turno_min"?: number,"id"?: string,"limpieza_min"?: number,"logo_url"?: string | null,"nombre"?: string,"razon_social"?: string | null,"reserva_anticipacion_min"?: number,"reserva_dias_max"?: number,"ruc"?: string | null,"slug"?: string,"whatsapp"?: string | null,"zona_horaria"?: string
+                    "activo"?: boolean,"color_primario"?: string | null,"color_secundario"?: string | null,"correo"?: string | null,"creado_en"?: string,"direccion"?: string | null,"duracion_turno_min"?: number,"id"?: string,"iva_pct"?: number,"limpieza_min"?: number,"logo_url"?: string | null,"nombre"?: string,"razon_social"?: string | null,"reserva_anticipacion_min"?: number,"reserva_dias_max"?: number,"ruc"?: string | null,"slug"?: string,"whatsapp"?: string | null,"zona_horaria"?: string
                   }
                   Relationships: [
                     
+                  ]
+                },"pagos_mesa": {
+                  Row: {
+                    "creado_en": string,"creado_por": string,"id": string,"iva": number,"metodo_pago": string,"monto": number,"negocio_id": string,"servicio_id": string,"subtotal": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"creado_por": string,"id"?: string,"iva": number,"metodo_pago": string,"monto": number,"negocio_id": string,"servicio_id": string,"subtotal": number
+                  }
+                  Update: {
+                    "creado_en"?: string,"creado_por"?: string,"id"?: string,"iva"?: number,"metodo_pago"?: string,"monto"?: number,"negocio_id"?: string,"servicio_id"?: string,"subtotal"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pagos_mesa_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pagos_mesa_servicio_id_negocio_id_fkey"
+      columns: ["servicio_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "servicios_mesa"
+      referencedColumns: ["id","negocio_id"]
+    }
                   ]
                 },"partidas": {
                   Row: {
@@ -405,6 +483,38 @@ isOneToOne: false
       referencedColumns: ["id","negocio_id"]
     }
                   ]
+                },"recetas": {
+                  Row: {
+                    "cantidad": number,"insumo_id": string,"negocio_id": string,"plato_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cantidad": number,"insumo_id": string,"negocio_id": string,"plato_id": string
+                  }
+                  Update: {
+                    "cantidad"?: number,"insumo_id"?: string,"negocio_id"?: string,"plato_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recetas_insumo_id_negocio_id_fkey"
+      columns: ["insumo_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "insumos"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "recetas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "recetas_plato_id_negocio_id_fkey"
+      columns: ["plato_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "platos"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
                 },"reservas": {
                   Row: {
                     "celular": string | null,"creado_en": string,"estado": string,"id": string,"mesa_id": string,"negocio_id": string,"nombre": string,"nota": string | null,"origen": string,"periodo": unknown,"personas": number,"token": string
@@ -433,14 +543,14 @@ isOneToOne: false
                   ]
                 },"servicios_mesa": {
                   Row: {
-                    "abierto_en": string,"abierto_por": string,"cerrado_en": string | null,"estado": string,"id": string,"mesa_id": string,"negocio_id": string,"reserva_id": string | null
+                    "abierto_en": string,"abierto_por": string,"cerrado_en": string | null,"cuenta_pedida_en": string | null,"estado": string,"id": string,"mesa_id": string,"negocio_id": string,"reserva_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "abierto_en"?: string,"abierto_por": string,"cerrado_en"?: string | null,"estado"?: string,"id"?: string,"mesa_id": string,"negocio_id": string,"reserva_id"?: string | null
+                    "abierto_en"?: string,"abierto_por": string,"cerrado_en"?: string | null,"cuenta_pedida_en"?: string | null,"estado"?: string,"id"?: string,"mesa_id": string,"negocio_id": string,"reserva_id"?: string | null
                   }
                   Update: {
-                    "abierto_en"?: string,"abierto_por"?: string,"cerrado_en"?: string | null,"estado"?: string,"id"?: string,"mesa_id"?: string,"negocio_id"?: string,"reserva_id"?: string | null
+                    "abierto_en"?: string,"abierto_por"?: string,"cerrado_en"?: string | null,"cuenta_pedida_en"?: string | null,"estado"?: string,"id"?: string,"mesa_id"?: string,"negocio_id"?: string,"reserva_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -522,6 +632,9 @@ isOneToOne: false
             "abrir_mesa":
 { Args: { "p_mesa": string,"p_reserva"?: string }; Returns: string
                            },
+"ajustar_stock":
+{ Args: { "p_cantidad": number,"p_insumo": string,"p_nota"?: string,"p_tipo": string }; Returns: number
+                           },
 "anonimizar_reservas_antiguas":
 { Args: { "p_meses"?: number }; Returns: number
                            },
@@ -543,11 +656,24 @@ isOneToOne: false
 "cancelar_reserva_web":
 { Args: { "p_token": string }; Returns: boolean
                            },
+"cerrar_mesa":
+{ Args: { "p_metodo": string,"p_servicio": string }; Returns: number
+                           },
 "consumir_cuota":
 { Args: { "p_clave": string,"p_limite": number,"p_ventana_segundos": number }; Returns: boolean
                            },
+"costeo_platos":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "costo": number,"ingredientes": number,"nombre": string,"plato_id": string,"porciones": number,"precio": number
+            }[]
+                           },
 "crear_reserva":
 { Args: { "p_celular": string,"p_informo_privacidad": boolean,"p_inicio": string,"p_mesa": string,"p_nombre": string,"p_nota": string,"p_personas": number }; Returns: string
+                           },
+"cuenta_servicio":
+{ Args: { "p_servicio": string }; Returns: {
+              "iva": number,"subtotal": number,"total": number
+            }[]
                            },
 "dentro_de_horario":
 { Args: { "p_inicio": string,"p_negocio": string }; Returns: boolean
@@ -555,8 +681,14 @@ isOneToOne: false
 "enviar_comanda":
 { Args: { "p_items": Json,"p_servicio": string }; Returns: string
                            },
+"guardar_insumo":
+{ Args: { "p_activo"?: boolean,"p_costo": number,"p_id": string,"p_nombre": string,"p_stock_minimo": number,"p_unidad": string }; Returns: string
+                           },
 "guardar_plato":
 { Args: { "p_activo"?: boolean,"p_alergenos": (string)[],"p_categoria_id": string,"p_descripcion": string,"p_id": string,"p_nombre": string,"p_partida_id": string,"p_precio": number }; Returns: string
+                           },
+"guardar_receta":
+{ Args: { "p_cantidad": number,"p_insumo": string,"p_plato": string }; Returns: undefined
                            },
 "hook_verificacion_contrasena":
 { Args: { "event": Json }; Returns: Json
@@ -597,6 +729,9 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: {
               "cantidad": number,"comanda_estado": string,"comanda_id": string,"enviada_en": string,"item_id": string,"listo_en": string,"mesa": string,"nota": string,"numero": number,"partida": string,"plato": string
             }[]
+                           },
+"pedir_cuenta":
+{ Args: { "p_servicio": string }; Returns: undefined
                            },
 "periodo_reserva":
 { Args: { "p_inicio": string,"p_negocio": string }; Returns: unknown

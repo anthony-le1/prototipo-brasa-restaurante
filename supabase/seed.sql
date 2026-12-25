@@ -121,3 +121,36 @@ from (values
   ('M8', 'Cliente de ejemplo 5', '593990000005', 7, time '21:30', 'confirmada', 'Cumpleaños (ejemplo)')
 ) as v(mesa, nombre, celular, personas, hora, estado, nota)
 join mesas m on m.codigo = v.mesa;
+
+-- S5: insumos y recetas de ejemplo (cantidades y costos ficticios)
+insert into insumos (negocio_id, nombre, unidad, costo_unitario, stock, stock_minimo)
+select '11111111-1111-1111-1111-111111111111', v.nombre, v.unidad, v.costo, v.stock, v.minimo
+from (values
+  ('Lomo de res',        'g',  0.022000, 6000, 1000),
+  ('Pulpo',              'g',  0.028000, 3000,  500),
+  ('Hongos andinos',     'g',  0.012000, 2500,  500),
+  ('Arroz arborio',      'g',  0.005000, 4000,  800),
+  ('Res para tartar',    'g',  0.020000, 2000,  500),
+  ('Burrata',            'u',  3.500000,   12,    4),
+  ('Tomate de árbol',    'g',  0.004000, 3000,  500),
+  ('Chocolate de Vinces','g',  0.018000, 2000,  300),
+  ('Higos',              'u',  0.600000,   30,   10),
+  ('Queso de hoja',      'g',  0.010000, 1500,  300)
+) as v(nombre, unidad, costo, stock, minimo);
+
+insert into recetas (negocio_id, plato_id, insumo_id, cantidad)
+select '11111111-1111-1111-1111-111111111111', p.id, i.id, v.cantidad
+from (values
+  ('Lomo a la brasa, humo de laurel', 'Lomo de res', 220),
+  ('Pulpo al carbón',                 'Pulpo', 180),
+  ('Risotto de hongos andinos',       'Hongos andinos', 120),
+  ('Risotto de hongos andinos',       'Arroz arborio', 90),
+  ('Tartar de res, yema curada',      'Res para tartar', 130),
+  ('Burrata y tomate de árbol',       'Burrata', 1),
+  ('Burrata y tomate de árbol',       'Tomate de árbol', 80),
+  ('Chocolate de Vinces, sal de río', 'Chocolate de Vinces', 90),
+  ('Higos con queso de hoja',         'Higos', 3),
+  ('Higos con queso de hoja',         'Queso de hoja', 60)
+) as v(plato, insumo, cantidad)
+join platos p on p.nombre = v.plato
+join insumos i on i.nombre = v.insumo;
