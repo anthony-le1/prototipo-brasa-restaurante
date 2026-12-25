@@ -49,6 +49,8 @@ Base: artículos 34 y 47 de la [LOPDP](https://procuraduria.utpl.edu.ec/sitios/d
 | Nombre y celular | Sí | Reserva y confirmación |
 | Alergia o restricción | Solo si la persona la escribe | Avisar a cocina; se borra al terminar el servicio |
 | Historial de consumo por persona | No | No hace falta para reservar |
+| Correo y nombre del personal | Sí | Crear su cuenta e invitarlo al panel. La invitación vence a los 7 días; el correo queda en Auth mientras la persona esté activa y se anonimiza cuando se va |
+| IP o dispositivo de quien entra | No | Auth la registra por sí misma; la auditoría de Brasa no la guarda |
 | Número de tarjeta | Nunca | Lo procesa la pasarela o el datáfono |
 
 Un dato que no está en esta tabla no se pide.

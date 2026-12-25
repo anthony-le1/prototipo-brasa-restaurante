@@ -18,6 +18,9 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-12 | La gran escala se calcula antes de aceptar datos reales | Puede obligar a tener delegado y auditoría | Aprobada 2026-12-24 |
 | D-13 | Si hay panel, el negocio es responsable y la empresa de Anthony, encargada | Cada parte sabe qué debe cumplir | Aprobada 2026-12-24 |
 | D-14 | Vender por niveles: web, web con agente o sistema con panel | No todos los clientes necesitan el panel; el contrato y las obligaciones cambian con cada nivel | Aprobada 2026-12-24 |
+| D-15 | Dos pasos (TOTP) obligatorios solo para `gerencia`; el resto entra con contraseña | El README pide dos pasos para los roles con acceso amplio. Es una sola función SQL (`rol_exige_dos_pasos`), así que ampliarlo es un cambio de una línea | **Propuesta** (S1) |
+| D-16 | El bloqueo de 3 intentos vive en la base (Auth Hook `password_verification_attempt`) | La clave pública permite llamar a la API sin pasar por la pantalla; un bloqueo solo en la interfaz se salta | **Propuesta** (S1) |
+| D-17 | Sin registro público: las cuentas nacen de una invitación de gerencia, y un disparador crea el perfil | Evita que el servidor escriba perfiles con la clave de servicio; la clave solo envía el correo | **Propuesta** (S1) |
 
 ## Preguntas para el primer cliente
 

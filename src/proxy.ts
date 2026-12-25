@@ -5,7 +5,7 @@ import { opcionesCookieSesion } from "@/lib/supabase/cookies";
 import type { Database } from "@/types/database";
 
 // Primera de las tres capas de sesión: proxy, layout del panel en el servidor y RLS.
-const RUTAS_PUBLICAS_PANEL = ["/panel/acceso", "/panel/recuperar"];
+const RUTAS_PUBLICAS_PANEL = ["/panel/acceso", "/panel/recuperar", "/panel/confirmar"];
 
 function construirCsp(nonce: string) {
   const isDev = process.env.NODE_ENV === "development";
