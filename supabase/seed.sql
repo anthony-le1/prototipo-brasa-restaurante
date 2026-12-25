@@ -31,6 +31,32 @@ insert into auth.identities (
 );
 insert into perfiles (id, negocio_id, nombre, rol) values ('22222222-2222-2222-2222-222222222222', '11111111-1111-1111-1111-111111111111', 'Gerencia Demo', 'gerencia');
 
+-- Usuarios de demostración por rol (contraseña Demo12345!). La gerencia exige dos pasos; estos no.
+do $$
+declare
+  v_neg uuid := '11111111-1111-1111-1111-111111111111';
+  v_u record;
+begin
+  for v_u in select * from (values
+    ('33333333-3333-3333-3333-333333333333'::uuid, 'anfitrion@brasa-demo.test', 'Anfitrión Demo', 'anfitrion'),
+    ('44444444-4444-4444-4444-444444444444'::uuid, 'mesero@brasa-demo.test',    'Mesero Demo',    'mesero'),
+    ('55555555-5555-5555-5555-555555555555'::uuid, 'cocina@brasa-demo.test',    'Cocina Demo',    'cocina')
+  ) as t(id, correo, nombre, rol)
+  loop
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+      raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+      confirmation_token, recovery_token, email_change, email_change_token_new)
+    values ('00000000-0000-0000-0000-000000000000', v_u.id, 'authenticated', 'authenticated', v_u.correo,
+      crypt('Demo12345!', gen_salt('bf')), now(),
+      '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', '');
+    insert into auth.identities (id, user_id, provider_id, identity_data, provider, created_at, updated_at, last_sign_in_at)
+    values (gen_random_uuid(), v_u.id, v_u.id,
+      json_build_object('sub', v_u.id, 'email', v_u.correo, 'email_verified', true)::jsonb,
+      'email', now(), now(), now());
+    insert into perfiles (id, negocio_id, nombre, rol) values (v_u.id, v_neg, v_u.nombre, v_u.rol);
+  end loop;
+end $$;
+
 -- ============================================================
 -- S2: carta y horario ficticios (los del prototipo)
 -- ============================================================
@@ -61,3 +87,37 @@ join partidas p on p.nombre = v.partida;
 insert into horario_atencion (negocio_id, dia_semana, abre, cierra)
 select '11111111-1111-1111-1111-111111111111', d, '12:00', case when d in (5, 6) then '23:00'::time else '22:00'::time end
 from generate_series(0, 6) d where d <> 1;
+
+-- ============================================================
+-- S3: salón, mesas y reservas ficticias de hoy
+-- ============================================================
+insert into zonas (negocio_id, nombre, orden)
+values ('11111111-1111-1111-1111-111111111111', 'Salón', 1),
+       ('11111111-1111-1111-1111-111111111111', 'Terraza', 2);
+
+insert into mesas (negocio_id, zona_id, codigo, puestos, forma, pos_x, pos_y)
+select '11111111-1111-1111-1111-111111111111', z.id, v.codigo, v.puestos, v.forma, v.x, v.y
+from (values
+  ('Salón',   'M1',  2, 'cuadrada', 12, 18), ('Salón', 'M2',  2, 'cuadrada', 12, 50), ('Salón', 'M3', 2, 'cuadrada', 12, 82),
+  ('Salón',   'M4',  4, 'redonda',  38, 22), ('Salón', 'M5',  4, 'redonda',  38, 62),
+  ('Salón',   'M6',  4, 'redonda',  62, 22), ('Salón', 'M7',  6, 'cuadrada', 62, 62),
+  ('Salón',   'M8',  8, 'cuadrada', 86, 42),
+  ('Terraza', 'T1',  2, 'redonda',  20, 30), ('Terraza', 'T2', 4, 'redonda', 50, 30),
+  ('Terraza', 'T3',  4, 'redonda',  80, 30), ('Terraza', 'T4', 6, 'cuadrada', 50, 72)
+) as v(zona, codigo, puestos, forma, x, y)
+join zonas z on z.nombre = v.zona;
+
+-- Reservas de hoy (hora de Quito) para que el panel tenga algo que mostrar
+insert into reservas (negocio_id, mesa_id, nombre, celular, personas, periodo, estado, nota, origen)
+select '11111111-1111-1111-1111-111111111111', m.id, v.nombre, v.celular, v.personas,
+       tstzrange(((now() at time zone 'America/Guayaquil')::date + v.hora) at time zone 'America/Guayaquil',
+                 ((now() at time zone 'America/Guayaquil')::date + v.hora + interval '105 minutes') at time zone 'America/Guayaquil', '[)'),
+       v.estado, v.nota, 'panel'
+from (values
+  ('M4', 'Cliente de ejemplo 1', '593990000001', 4, time '20:00', 'confirmada', null),
+  ('M1', 'Cliente de ejemplo 2', '593990000002', 2, time '20:15', 'confirmada', 'Sin gluten (ejemplo)'),
+  ('M7', 'Cliente de ejemplo 3', '593990000003', 6, time '20:30', 'pendiente',  null),
+  ('T2', 'Cliente de ejemplo 4', '593990000004', 3, time '21:00', 'pendiente',  null),
+  ('M8', 'Cliente de ejemplo 5', '593990000005', 7, time '21:30', 'confirmada', 'Cumpleaños (ejemplo)')
+) as v(mesa, nombre, celular, personas, hora, estado, nota)
+join mesas m on m.codigo = v.mesa;

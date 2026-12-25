@@ -163,6 +163,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"mesas": {
+                  Row: {
+                    "activo": boolean,"codigo": string,"forma": string,"id": string,"negocio_id": string,"pos_x": number,"pos_y": number,"puestos": number,"zona_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"codigo": string,"forma"?: string,"id"?: string,"negocio_id": string,"pos_x": number,"pos_y": number,"puestos": number,"zona_id": string
+                  }
+                  Update: {
+                    "activo"?: boolean,"codigo"?: string,"forma"?: string,"id"?: string,"negocio_id"?: string,"pos_x"?: number,"pos_y"?: number,"puestos"?: number,"zona_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "mesas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "mesas_zona_id_negocio_id_fkey"
+      columns: ["zona_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "zonas"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
                 },"modulos": {
                   Row: {
                     "codigo": string,"descripcion": string | null,"fase": string | null,"nombre": string
@@ -205,14 +231,14 @@ isOneToOne: false
                   ]
                 },"negocios": {
                   Row: {
-                    "activo": boolean,"color_primario": string | null,"color_secundario": string | null,"correo": string | null,"creado_en": string,"direccion": string | null,"id": string,"logo_url": string | null,"nombre": string,"razon_social": string | null,"ruc": string | null,"slug": string,"whatsapp": string | null,"zona_horaria": string
+                    "activo": boolean,"color_primario": string | null,"color_secundario": string | null,"correo": string | null,"creado_en": string,"direccion": string | null,"duracion_turno_min": number,"id": string,"limpieza_min": number,"logo_url": string | null,"nombre": string,"razon_social": string | null,"reserva_anticipacion_min": number,"reserva_dias_max": number,"ruc": string | null,"slug": string,"whatsapp": string | null,"zona_horaria": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "activo"?: boolean,"color_primario"?: string | null,"color_secundario"?: string | null,"correo"?: string | null,"creado_en"?: string,"direccion"?: string | null,"id"?: string,"logo_url"?: string | null,"nombre": string,"razon_social"?: string | null,"ruc"?: string | null,"slug": string,"whatsapp"?: string | null,"zona_horaria"?: string
+                    "activo"?: boolean,"color_primario"?: string | null,"color_secundario"?: string | null,"correo"?: string | null,"creado_en"?: string,"direccion"?: string | null,"duracion_turno_min"?: number,"id"?: string,"limpieza_min"?: number,"logo_url"?: string | null,"nombre": string,"razon_social"?: string | null,"reserva_anticipacion_min"?: number,"reserva_dias_max"?: number,"ruc"?: string | null,"slug": string,"whatsapp"?: string | null,"zona_horaria"?: string
                   }
                   Update: {
-                    "activo"?: boolean,"color_primario"?: string | null,"color_secundario"?: string | null,"correo"?: string | null,"creado_en"?: string,"direccion"?: string | null,"id"?: string,"logo_url"?: string | null,"nombre"?: string,"razon_social"?: string | null,"ruc"?: string | null,"slug"?: string,"whatsapp"?: string | null,"zona_horaria"?: string
+                    "activo"?: boolean,"color_primario"?: string | null,"color_secundario"?: string | null,"correo"?: string | null,"creado_en"?: string,"direccion"?: string | null,"duracion_turno_min"?: number,"id"?: string,"limpieza_min"?: number,"logo_url"?: string | null,"nombre"?: string,"razon_social"?: string | null,"reserva_anticipacion_min"?: number,"reserva_dias_max"?: number,"ruc"?: string | null,"slug"?: string,"whatsapp"?: string | null,"zona_horaria"?: string
                   }
                   Relationships: [
                     
@@ -289,6 +315,52 @@ isOneToOne: false
       referencedColumns: ["id","negocio_id"]
     }
                   ]
+                },"reservas": {
+                  Row: {
+                    "celular": string | null,"creado_en": string,"estado": string,"id": string,"mesa_id": string,"negocio_id": string,"nombre": string,"nota": string | null,"origen": string,"periodo": unknown,"personas": number,"token": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "celular"?: string | null,"creado_en"?: string,"estado"?: string,"id"?: string,"mesa_id": string,"negocio_id": string,"nombre": string,"nota"?: string | null,"origen": string,"periodo": unknown,"personas": number,"token"?: string
+                  }
+                  Update: {
+                    "celular"?: string | null,"creado_en"?: string,"estado"?: string,"id"?: string,"mesa_id"?: string,"negocio_id"?: string,"nombre"?: string,"nota"?: string | null,"origen"?: string,"periodo"?: unknown,"personas"?: number,"token"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reservas_mesa_id_negocio_id_fkey"
+      columns: ["mesa_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "mesas"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "reservas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"zonas": {
+                  Row: {
+                    "activo": boolean,"id": string,"negocio_id": string,"nombre": string,"orden": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"id"?: string,"negocio_id": string,"nombre": string,"orden"?: number
+                  }
+                  Update: {
+                    "activo"?: boolean,"id"?: string,"negocio_id"?: string,"nombre"?: string,"orden"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "zonas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -325,17 +397,32 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "cambiar_disponibilidad_plato":
+            "anonimizar_reservas_antiguas":
+{ Args: { "p_meses"?: number }; Returns: number
+                           },
+"cambiar_disponibilidad_plato":
 { Args: { "p_disponible": boolean,"p_plato": string }; Returns: undefined
                            },
 "cambiar_estado_perfil":
 { Args: { "p_activo": boolean,"p_perfil": string }; Returns: undefined
                            },
+"cambiar_estado_reserva":
+{ Args: { "p_estado": string,"p_reserva": string }; Returns: undefined
+                           },
 "cambiar_rol":
 { Args: { "p_perfil": string,"p_rol": string }; Returns: undefined
                            },
+"cancelar_reserva_web":
+{ Args: { "p_token": string }; Returns: boolean
+                           },
 "consumir_cuota":
 { Args: { "p_clave": string,"p_limite": number,"p_ventana_segundos": number }; Returns: boolean
+                           },
+"crear_reserva":
+{ Args: { "p_celular": string,"p_informo_privacidad": boolean,"p_inicio": string,"p_mesa": string,"p_nombre": string,"p_nota": string,"p_personas": number }; Returns: string
+                           },
+"dentro_de_horario":
+{ Args: { "p_inicio": string,"p_negocio": string }; Returns: boolean
                            },
 "guardar_plato":
 { Args: { "p_activo"?: boolean,"p_alergenos": (string)[],"p_categoria_id": string,"p_descripcion": string,"p_id": string,"p_nombre": string,"p_partida_id": string,"p_precio": number }; Returns: string
@@ -343,8 +430,19 @@ isOneToOne: false
 "hook_verificacion_contrasena":
 { Args: { "event": Json }; Returns: Json
                            },
+"horas_disponibles_web":
+{ Args: { "p_fecha": string,"p_personas": number,"p_slug": string }; Returns: {
+              "hora": string
+            }[]
+                           },
+"insertar_reserva":
+{ Args: { "p_celular": string,"p_estado": string,"p_inicio": string,"p_mesa": string,"p_negocio": string,"p_nombre": string,"p_nota": string,"p_origen": string,"p_personas": number }; Returns: string
+                           },
 "invitar_usuario":
 { Args: { "p_correo": string,"p_nombre": string,"p_rol": string }; Returns: string
+                           },
+"mesas_candidatas":
+{ Args: { "p_negocio": string,"p_periodo": unknown,"p_personas": number }; Returns: string[]
                            },
 "mi_negocio":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -352,8 +450,30 @@ isOneToOne: false
 "mi_rol":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"mover_reserva":
+{ Args: { "p_mesa": string,"p_reserva": string }; Returns: undefined
+                           },
+"negocio_publico":
+{ Args: { "p_slug": string }; Returns: string
+                           },
+"periodo_reserva":
+{ Args: { "p_inicio": string,"p_negocio": string }; Returns: unknown
+                           },
+"plano_salon":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "codigo": string,"estado": string,"forma": string,"mesa_id": string,"pos_x": number,"pos_y": number,"proxima": string,"puestos": number,"zona": string
+            }[]
+                           },
 "registrar_auditoria":
 { Args: { "p_accion": string,"p_detalle"?: Json,"p_registro_id": string,"p_tabla": string }; Returns: undefined
+                           },
+"reserva_por_token":
+{ Args: { "p_token": string }; Returns: {
+              "cancelable": boolean,"estado": string,"inicio": string,"negocio": string,"personas": number,"zona_horaria": string
+            }[]
+                           },
+"reservar_mesa_web":
+{ Args: { "p_celular": string,"p_clave_limite": string,"p_fecha": string,"p_hora": string,"p_nombre": string,"p_nota": string,"p_personas": number,"p_slug": string,"p_version_politica": string }; Returns: string
                            },
 "rol_exige_dos_pasos":
 { Args: { "p_rol": string }; Returns: boolean
