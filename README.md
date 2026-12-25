@@ -2,7 +2,7 @@
 
 Sistema web para restaurantes: **sitio público con carta y reservas**, **panel del servicio** (salón, comandas, carta e insumos) y **agente de WhatsApp**.
 
-**Estado:** S0 a S5 hechas (cimientos, acceso, sitio con carta, reservas con plano, comandas y cocina, cuenta e insumos): Next.js y Supabase local, prototipo visual en `docs/prototipo/` y agente de WhatsApp de prueba en `agente/` · **Actualizado:** 2026-12-24
+**Estado:** S0 a S5 hechas y S6 parcial (cimientos, acceso, sitio con carta, reservas con plano, comandas y cocina, cuenta e insumos, avisos de reserva): Next.js y Supabase local, prototipo visual en `docs/prototipo/` y agente de WhatsApp de prueba en `agente/` · **Actualizado:** 2026-12-24
 
 ![Portada de Brasa](docs/portada.jpg)
 

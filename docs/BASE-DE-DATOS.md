@@ -101,7 +101,8 @@ El dinero, el stock y los cupos solo cambian mediante funciones. Cada una valida
 | `invitar_usuario(correo, nombre, rol)` · `cambiar_rol(perfil, rol)` · `cambiar_estado_perfil(perfil, activo)` | Solo gerencia con dos pasos; no se puede cambiar el propio rol ni desactivarse; dejan auditoría (S1) |
 | `guardar_plato(...)` · `cambiar_disponibilidad_plato(plato, disponible)` | Solo gerencia; auditan el cambio de precio y agotar o reponer un plato (S2) |
 | `mesas_disponibles(fecha, hora, personas, zona)` | Busca la mesa más ajustada que esté libre |
-| `reservar_mesa(datos)` | Registra la reserva y encola la confirmación |
+| `reservar_mesa(datos)` | Registra la reserva y encola la confirmación (S3 y S6: `avisos`) |
+| `marcar_aviso(aviso, estado)` | Anfitrión o gerencia marca un aviso como enviado o descartado (S6) |
 | `abrir_mesa(mesa, reserva)` | Abre el servicio de una mesa y, si hay reserva confirmada, la sienta (S4) |
 | `enviar_comanda(servicio, items)` | Valida disponibilidad, copia precios y avisa a cada partida (S4) |
 | `marcar_servida(comanda)` · `anular_comanda(comanda, motivo)` · `pantalla_cocina()` | Servir, anular (gerencia, con motivo) y la lista de platos de cocina sin precios (S4) |

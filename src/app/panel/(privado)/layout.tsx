@@ -19,6 +19,11 @@ export default async function LayoutPanel({ children }: LayoutProps<"/panel">) {
               Reservas
             </Link>
           ) : null}
+          {["anfitrion", "gerencia"].includes(perfil.rol) ? (
+            <Link href="/panel/avisos" className="px-2 py-2 hover:bg-muted">
+              Avisos
+            </Link>
+          ) : null}
           {["anfitrion", "mesero", "gerencia"].includes(perfil.rol) ? (
             <Link href="/panel/plano" className="px-2 py-2 hover:bg-muted">
               Plano del salón

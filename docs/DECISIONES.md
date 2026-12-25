@@ -24,6 +24,7 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-18 | Turno de 90 min, limpieza de 15, anticipación mínima de 60 y reserva hasta 60 días antes; la mesa se asigna sola (la más ajustada libre) | Son supuestos para poder mostrar el flujo; cada restaurante los cambia en `negocios`. Hay que confirmarlos con el primer cliente | **Propuesta** (S3) |
 | D-19 | La cocina se actualiza por consultas cada 3 s en vez de Realtime | La sesión vive en cookies HttpOnly: darle el token al navegador para Realtime lo expondría a cualquier script. Las tablas ya están en la publicación de Realtime para cambiarlo después, con un canal propio o un token de vida corta | **Propuesta** (S4) |
 | D-20 | Los precios de la carta no incluyen IVA: se suma el 15 % al cobrar (`negocios.iva_pct`), sin propina ni cargo por servicio; un solo cobro por mesa | Son supuestos para mostrar el flujo. La tasa, el servicio y los pagos divididos dependen del restaurante y del contador; no es facturación electrónica | **Propuesta** (S5) |
+| D-21 | Los avisos de reserva se envían a mano con un enlace de WhatsApp desde una cola, sin la API de Meta | Evita un proveedor nuevo y sus obligaciones hasta que el restaurante tenga su cuenta y decida sobre la IA. La cola permite automatizarlo después sin cambiar la base | **Propuesta** (S6) |
 
 ## Preguntas para el primer cliente
 

@@ -71,6 +71,13 @@
 - Panel: la mesa muestra subtotal, IVA y total, y cobra y cierra; `/panel/recetas` (costo, margen, porciones posibles y editor de ingredientes) y `/panel/insumos` (stock, mínimo con aviso, compras y ajustes). Seed con 10 insumos y 10 líneas de receta ficticias.
 - Verificado en navegador: cobro rechazado con comanda sin servir; con todo servido, $42,00 + IVA $6,30 = $48,30; el stock bajó 220 g de lomo, 6 higos y 120 g de queso, y quedaron los movimientos.
 
+**S6 · Avisos de reserva (parcial: sin agente ni envío automático)**
+
+- Tabla `avisos`: cada reserva con celular deja un aviso de confirmación pendiente (disparador); si la reserva se cancela, se sienta o termina, el aviso pendiente se descarta. El texto no se guarda: se arma al mostrarlo, para no duplicar datos personales.
+- `marcar_aviso` (anfitrión y gerencia, con auditoría) y `/panel/avisos`: lista de pendientes con el mensaje listo y el botón «Abrir WhatsApp» (enlace `wa.me` con el texto y el enlace para ver o cancelar la reserva); luego «Ya lo envié» o «Descartar». No pasa por ningún proveedor: lo envía una persona desde su WhatsApp.
+- Pruebas: `supabase/tests/avisos.sql` (con y sin celular, cancelar descarta, roles y aislamiento). Verificado en navegador con las reservas de ejemplo.
+- **No se construyó el agente de WhatsApp con la API de Meta ni el envío automático**: exigen una cuenta de Meta Business a nombre del restaurante, número, plantillas aprobadas y, si hay IA, autorización escrita y evaluación (regla 7 y `docs/IA.md`). La cola `avisos` está lista para que un worker la consuma después. El prototipo `agente/` sigue aparte.
+
 ## En curso 🔄
 
 - Confirmar la CI en verde en GitHub después del primer push (nada está subido a GitHub todavía).
@@ -82,7 +89,8 @@
 - **S3:** falta la confirmación por WhatsApp o correo (S6); hoy el estado se ve en el enlace. No hay edición del plano ni de mesas desde el panel (seed). El cálculo de horas usa el huso `-05:00` fijo en el panel. Sin captura del plano ni del formulario para el README. Sin pg_cron para anonimizar (S7).
 - **S4:** la pantalla de cocina se actualiza cada 3 s (no Realtime: D-19); la meta de «menos de 1 segundo» se mide al conectar Realtime o con un canal propio. «Probar sin conexión» queda como aviso, sin cola local. La cocina no se limita por partida de usuario. Sin captura de cocina ni mesa para el README. Falta el cobro (S5): el subtotal no incluye impuestos ni propina.
 - **S5:** IVA 15 % y sin propina ni servicio (D-20, supuesto). Un cobro por mesa (sin pagos mixtos ni anulación de cobro ni cuentas divididas). El stock puede quedar negativo. Reponer stock no vuelve a poner disponible un plato agotado automáticamente: lo hace gerencia desde Carta. Sin factura electrónica (fuera de la versión 1). Sin captura de insumos, recetas ni cuenta para el README.
-- **D-15 a D-20** esperan tu aprobación (`docs/DECISIONES.md`).
+- **S6:** falta el agente de WhatsApp, el envío automático y el recordatorio previo a la visita; dependen de la cuenta de Meta y de la decisión sobre IA. Falta la cancelación por mensaje: hoy se cancela desde el enlace de la reserva. El enlace del aviso usa `SITIO_URL`.
+- **D-15 a D-21** esperan tu aprobación (`docs/DECISIONES.md`).
 - **Captura de la pantalla de acceso** para el README (regla de cambio visual): falta.
 - **Intentos de código TOTP:** solo los limita Auth (30 verificaciones cada 5 minutos por IP). Un hook `mfa_verification_attempt` los bloquearía como a la contraseña.
 - **Primera activación de dos pasos:** quien sepa la contraseña de una gerencia aún sin dos pasos podría activarlos antes que ella. Se reduce al hacerlo justo después de aceptar la invitación.
@@ -93,5 +101,5 @@
 
 ## Siguiente ⏭️
 
-- **S6 · WhatsApp y avisos**, luego **S7 · Cierre** (reportes, retención con pg_cron, respaldos).
+- **S7 · Cierre**: pruebas completas, retención con pg_cron, accesibilidad, respaldo y manuales. Agente de WhatsApp cuando haya cuenta de Meta.
 - Antes de S2: responder las preguntas para el primer cliente de `docs/DECISIONES.md`.

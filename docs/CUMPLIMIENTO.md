@@ -104,6 +104,7 @@ Pueden pedir acceso, corrección, eliminación, oposición y una copia de sus da
 | Nota de una reserva (puede ser una alergia: dato de salud) | Se borra al terminar o cancelar la reserva |
 | Nota de un plato en una comanda (puede ser una alergia) | Se borra al cerrar la mesa |
 | Nombre y celular de una reserva | 12 meses; luego se anonimizan (`anonimizar_reservas_antiguas`) |
+| Aviso de confirmación (solo estado; el texto se arma al verlo) | Se descarta al terminar la reserva y se anonimiza con ella |
 | Consentimiento de reserva | Mientras exista la reserva; versión del aviso guardada |
 | Respaldos | 30 días |
 
