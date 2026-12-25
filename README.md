@@ -23,6 +23,8 @@ Sistema web para restaurantes: **sitio público con carta y reservas**, **panel 
 - [CLAUDE.md](CLAUDE.md): reglas para trabajar en este repositorio
 - [Prototipo](docs/PROTOTIPO.md): cómo abrirlo, manual de uso y créditos
 
+**Alcance sin definir.** Puede venderse como página web, como web con agente de WhatsApp o como sistema con panel. Este README describe el alcance completo; los [niveles](docs/CUMPLIMIENTO.md) indican qué cambia.
+
 ## Qué resuelve
 
 Las reservas llegan por varios lados, la cocina recibe papeles y nadie sabe qué plato dejó de ser rentable.
