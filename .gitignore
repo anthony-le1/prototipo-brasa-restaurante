@@ -25,3 +25,6 @@ respaldos/
 *.dump.gpg
 *.pem
 npm-debug.log*
+
+# Respaldos locales: contienen datos de la base
+respaldos/

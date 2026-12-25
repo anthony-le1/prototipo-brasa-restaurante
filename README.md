@@ -2,7 +2,7 @@
 
 Sistema web para restaurantes: **sitio público con carta y reservas**, **panel del servicio** (salón, comandas, carta e insumos) y **agente de WhatsApp**.
 
-**Estado:** S0 a S5 hechas y S6 parcial (cimientos, acceso, sitio con carta, reservas con plano, comandas y cocina, cuenta e insumos, avisos de reserva): Next.js y Supabase local, prototipo visual en `docs/prototipo/` y agente de WhatsApp de prueba en `agente/` · **Actualizado:** 2026-12-24
+**Estado:** S0 a S5 hechas, S6 y S7 parciales (cimientos, acceso, sitio con carta, reservas con plano, comandas y cocina, cuenta e insumos, avisos de reserva): Next.js y Supabase local, prototipo visual en `docs/prototipo/` y agente de WhatsApp de prueba en `agente/` · **Actualizado:** 2026-12-24
 
 ![Portada de Brasa](docs/portada.jpg)
 
@@ -18,6 +18,7 @@ Sistema web para restaurantes: **sitio público con carta y reservas**, **panel 
 - [Decisiones](docs/DECISIONES.md): qué se propone, por qué y qué falta preguntar
 - [Seguridad](docs/SEGURIDAD.md): aislamiento, auditoría, respaldos e incidentes
 - [Cumplimiento](docs/CUMPLIMIENTO.md): datos personales, obligaciones y lista previa a la primera venta
+- [Manual de uso](docs/MANUAL.md): qué hace cada rol y cómo operar el sistema
 - [IA](docs/IA.md): qué puede hacer un modelo, qué no y qué exige activarlo
 - [Contrato, borrador](docs/legal/CONTRATO-BORRADOR.md): para revisar con un abogado
 - [CLAUDE.md](CLAUDE.md): reglas para trabajar en este repositorio

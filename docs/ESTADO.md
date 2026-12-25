@@ -78,6 +78,14 @@
 - Pruebas: `supabase/tests/avisos.sql` (con y sin celular, cancelar descarta, roles y aislamiento). Verificado en navegador con las reservas de ejemplo.
 - **No se construyó el agente de WhatsApp con la API de Meta ni el envío automático**: exigen una cuenta de Meta Business a nombre del restaurante, número, plantillas aprobadas y, si hay IA, autorización escrita y evaluación (regla 7 y `docs/IA.md`). La cola `avisos` está lista para que un worker la consuma después. El prototipo `agente/` sigue aparte.
 
+**S7 · Cierre (parcial)**
+
+- **Retención automática** con `pg_cron`: cada día se anonimizan las reservas de más de 12 meses (nombre, celular y nota; quedan fecha, personas y estado) y se purgan los contadores de límite (7 días) y los bloqueos de acceso viejos (30 días). Prueba: `supabase/tests/retencion.sql`.
+- **Respaldo y restauración**: `scripts/respaldo.sh` (`respaldar` y `probar`). Verificado: el respaldo se restaura en una base nueva y coincide en las 16 tablas de negocio.
+- **Permisos contra la API real con la clave pública**: todas las tablas y funciones privadas responden 401 o 404; solo las vistas `web_*` responden 200.
+- **Cabeceras de seguridad** comprobadas en el servidor de producción: CSP con nonce, HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy` y `frame-ancestors 'none'`.
+- Manual de uso por rol y para quien opera: `docs/MANUAL.md`.
+
 ## En curso 🔄
 
 - Confirmar la CI en verde en GitHub después del primer push (nada está subido a GitHub todavía).
@@ -90,6 +98,7 @@
 - **S4:** la pantalla de cocina se actualiza cada 3 s (no Realtime: D-19); la meta de «menos de 1 segundo» se mide al conectar Realtime o con un canal propio. «Probar sin conexión» queda como aviso, sin cola local. La cocina no se limita por partida de usuario. Sin captura de cocina ni mesa para el README. Falta el cobro (S5): el subtotal no incluye impuestos ni propina.
 - **S5:** IVA 15 % y sin propina ni servicio (D-20, supuesto). Un cobro por mesa (sin pagos mixtos ni anulación de cobro ni cuentas divididas). El stock puede quedar negativo. Reponer stock no vuelve a poner disponible un plato agotado automáticamente: lo hace gerencia desde Carta. Sin factura electrónica (fuera de la versión 1). Sin captura de insumos, recetas ni cuenta para el README.
 - **S6:** falta el agente de WhatsApp, el envío automático y el recordatorio previo a la visita; dependen de la cuenta de Meta y de la decisión sobre IA. Falta la cancelación por mensaje: hoy se cancela desde el enlace de la reserva. El enlace del aviso usa `SITIO_URL`.
+- **S7:** faltan OWASP ZAP, una revisión de accesibilidad con herramienta (lector de pantalla y axe), cifrar y guardar el respaldo fuera de Supabase con retención de 30 días, la prueba de carga de la comanda en menos de 1 segundo, y pruebas de navegador automatizadas. La IP de la auditoría no se guarda (no hay columna), así que el plazo de 90 días no aplica hoy.
 - **D-15 a D-21** esperan tu aprobación (`docs/DECISIONES.md`).
 - **Captura de la pantalla de acceso** para el README (regla de cambio visual): falta.
 - **Intentos de código TOTP:** solo los limita Auth (30 verificaciones cada 5 minutos por IP). Un hook `mfa_verification_attempt` los bloquearía como a la contraseña.
@@ -101,5 +110,5 @@
 
 ## Siguiente ⏭️
 
-- **S7 · Cierre**: pruebas completas, retención con pg_cron, accesibilidad, respaldo y manuales. Agente de WhatsApp cuando haya cuenta de Meta.
+- Cerrar lo pendiente de S7 y decidir con Anthony: aprobar D-15 a D-21, el agente de WhatsApp (cuenta de Meta e IA), la licencia de las fotos y el aviso de privacidad con abogado.
 - Antes de S2: responder las preguntas para el primer cliente de `docs/DECISIONES.md`.
